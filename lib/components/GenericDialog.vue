@@ -66,13 +66,19 @@ const dialogButtons = computed(() => props.buttons?.map((button) => ({
 })))
 
 /**
- * Handler used to ensure the message is also shown when the page is unloaded
- * This is for backwards compatibility with OC.dialogs
+ * Warn before leaving the page while this dialog is open.
+ * Backwards compatible with OC.dialogs. `unload` ignores the handler return
+ * value, and Chrome blocks that event, so the listener has to be `beforeunload`.
+ *
+ * @param event - The beforeunload event for the open dialog
  */
-const handleUnload = () => `${props.name}: ${props.text}`
+function handleBeforeUnload(event: BeforeUnloadEvent) {
+	event.preventDefault()
+	event.returnValue = `${props.name}: ${props.text}`
+}
 
-onMounted(() => window.addEventListener('unload', handleUnload))
-onUnmounted(() => window.removeEventListener('unload', handleUnload))
+onMounted(() => window.addEventListener('beforeunload', handleBeforeUnload))
+onUnmounted(() => window.removeEventListener('beforeunload', handleBeforeUnload))
 </script>
 
 <style>
