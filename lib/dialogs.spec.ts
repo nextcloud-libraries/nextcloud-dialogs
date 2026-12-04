@@ -4,7 +4,7 @@
  */
 
 import { findByRole, fireEvent, getByLabelText, getByRole } from '@testing-library/vue'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import { showConfirmation } from './dialogs.ts'
 
 async function waitForTransition() {
@@ -64,4 +64,40 @@ test('show confirmation dialog and close', async () => {
 	const close = await findByRole(dialog, 'button', { name: 'Close' })
 	await fireEvent(close, new MouseEvent('click', { bubbles: true }))
 	await expect(promise).rejects.toThrowError('Dialog closed')
+})
+
+test('an open dialog warns before leaving the page and does not listen for unload', async () => {
+	const registered: string[] = []
+	const addEventListener = window.addEventListener.bind(window)
+	const spy = vi.spyOn(window, 'addEventListener').mockImplementation((type, listener, options) => {
+		if (type === 'beforeunload' || type === 'unload') {
+			registered.push(String(type))
+		}
+		addEventListener(type, listener as EventListener, options)
+	})
+
+	const promise = showConfirmation({
+		name: 'Leave this page?',
+		text: 'The dialog is still open',
+	})
+	await findByRole(document.documentElement, 'dialog')
+	await waitForTransition()
+
+	expect(registered).toContain('beforeunload')
+	expect(registered).not.toContain('unload')
+
+	const leaving = new Event('beforeunload', { cancelable: true })
+	window.dispatchEvent(leaving)
+	expect(leaving.defaultPrevented).toBe(true)
+	expect((leaving as BeforeUnloadEvent).returnValue).toBe('Leave this page?: The dialog is still open')
+
+	const close = getByRole(document.documentElement, 'button', { name: 'Close' })
+	await fireEvent(close, new MouseEvent('click', { bubbles: true }))
+	await expect(promise).rejects.toThrowError('Dialog closed')
+
+	const afterClose = new Event('beforeunload', { cancelable: true })
+	window.dispatchEvent(afterClose)
+	expect(afterClose.defaultPrevented).toBe(false)
+
+	spy.mockRestore()
 })
