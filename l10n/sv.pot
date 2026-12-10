@@ -72,7 +72,7 @@ msgid "Could not load files settings"
 msgstr "Det gick inte att läsa in filinställningarna"
 
 msgid "Could not load files views"
-msgstr "Det gick inte att läsa in vyerna för Filer."
+msgstr "Det gick inte att läsa in vyerna för Filer"
 
 msgid "Create directory"
 msgstr "Skapa mapp"
