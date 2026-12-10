@@ -227,10 +227,10 @@ msgstr[0] "Hoppa över %n fil"
 msgstr[1] "Hoppa över %n filer"
 
 msgid "Submit name"
-msgstr "Bekräfta namnet"
+msgstr "Spara namnet"
 
 msgid "Success: {message}"
-msgstr "Klart: {message}"
+msgstr "Lyckades: {message}"
 
 msgid "Undo"
 msgstr "Ångra"
@@ -244,11 +244,11 @@ msgstr "Varning: {message}"
 msgid ""
 "When a new folder is selected, any conflicting files within it will also be "
 "overwritten."
-msgstr "När en ny mapp väljs skrivs även filer med namnkonflikter i den över."
+msgstr "När en ny mapp väljs skrivs även filer med samma namn i mappen över."
 
 msgid ""
 "When a new folder is selected, any files within it will also be overwritten."
-msgstr "När en ny mapp väljs skrivs även filerna i den över."
+msgstr "När en ny mapp väljs skrivs även alla filer i den över."
 
 msgid ""
 "When a new folder is selected, the content is written into the existing "
