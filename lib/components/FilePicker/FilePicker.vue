@@ -25,7 +25,7 @@
 			<FilePickerBreadcrumbs
 				v-if="currentView === 'files'"
 				v-model:path="currentPath"
-				:showMenu="!noMenu"
+				:showMenu="showCreateMenu"
 				@createNode="onCreateFolder" />
 			<div v-else class="file-picker__view">
 				<h3>{{ viewHeadline }}</h3>
@@ -71,6 +71,7 @@ import type { IFilesViewId } from '../../composables/views.ts'
 import type { IDialogButton, IFilePickerButton, IFilePickerButtonFactory, IFilePickerCanPick, IFilePickerFilter } from '../types.ts'
 
 import { emit as emitOnEventBus } from '@nextcloud/event-bus'
+import { Permission } from '@nextcloud/files'
 import { computed, onMounted, ref, shallowRef, toRef, watch } from 'vue'
 import NcDialog from '@nextcloud/vue/components/NcDialog'
 import NcEmptyContent from '@nextcloud/vue/components/NcEmptyContent'
@@ -205,6 +206,24 @@ const {
 	loadFiles,
 	createDirectory,
 } = useDAVFiles(currentView, currentPath)
+
+/**
+ * Whether the "New" menu should be offered:
+ * not if disabled by the caller, and not if the current folder is known to not allow creating nodes
+ * (missing create permission or no quota left).
+ */
+const showCreateMenu = computed(() => {
+	if (props.noMenu) {
+		return false
+	}
+	const folder = currentFolder.value
+	if (!folder) {
+		return false
+	}
+	// `0` means no quota left, negative values mean unknown or unlimited
+	const quota = Number(folder.attributes?.['quota-available-bytes'])
+	return (folder.permissions & Permission.CREATE) !== 0 && quota !== 0
+})
 
 // Save the navigated path to the session storage on change
 watch([navigatedPath], () => {
