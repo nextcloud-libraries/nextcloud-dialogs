@@ -11,6 +11,9 @@
     "url": "https://github.com/nextcloud-libraries/nextcloud-dialogs"
   },
   "license": "AGPL-3.0-or-later",
+  "sideEffects": [
+    "*.css"
+  ],
   "type": "module",
   "exports": {
     ".": {
