@@ -230,7 +230,7 @@ msgid "Submit name"
 msgstr "Spara namnet"
 
 msgid "Success: {message}"
-msgstr "Lyckades: {message}"
+msgstr "Klart: {message}"
 
 msgid "Undo"
 msgstr "Ångra"
