@@ -227,7 +227,7 @@ msgstr[0] "Hoppa över %n fil"
 msgstr[1] "Hoppa över %n filer"
 
 msgid "Submit name"
-msgstr "Spara namnet"
+msgstr "Skicka namnet"
 
 msgid "Success: {message}"
 msgstr "Klart: {message}"
@@ -255,7 +255,7 @@ msgid ""
 "folder and a recursive conflict resolution is performed."
 msgstr ""
 "När en ny mapp väljs skrivs dess innehåll till den befintliga mappen och "
-"konflikter löses rekursivt."
+"namnkonflikter hanteras rekursivt."
 
 msgid "You are currently identified as {nickname}."
 msgstr "Du är identifierad som {nickname}."
