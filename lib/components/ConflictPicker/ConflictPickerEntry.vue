@@ -9,7 +9,7 @@ import type { ConflictInput } from '../../conflict-picker.ts'
 
 import { mdiArrowRight } from '@mdi/js'
 import { FileType } from '@nextcloud/files'
-import { computed, ref, watch } from 'vue'
+import { computed, onUnmounted, ref, watch } from 'vue'
 import NcCheckboxRadioSwitch from '@nextcloud/vue/components/NcCheckboxRadioSwitch'
 import NcIconSvgWrapper from '@nextcloud/vue/components/NcIconSvgWrapper'
 import ConflictPickerCard from './ConflictPickerCard.vue'
@@ -80,22 +80,56 @@ const existingNewer = computed(() => !!incomingMTime.value && !!existingMTime.va
 const incomingLarger = computed(() => incomingSize.value !== undefined && existingSize.value !== undefined && incomingSize.value > existingSize.value)
 const existingLarger = computed(() => incomingSize.value !== undefined && existingSize.value !== undefined && existingSize.value > incomingSize.value)
 
-watch(() => props.existing, async () => {
-	existingMTime.value = getMTime(props.existing)
-	existingSize.value = getSize(props.existing)
-	existingPreview.value = await getPreview(props.existing)
-})
+/**
+ * Object URL of the incoming local file, revoked when it is replaced or the entry unmounted
+ */
+let incomingObjectURL: string | undefined
+onUnmounted(revokeIncomingObjectURL)
 
-watch(() => props.incoming, async () => {
-	const file = await getFileOrNode(props.incoming)
+watch(() => props.existing, (existing) => {
+	existingMTime.value = getMTime(existing)
+	existingSize.value = getSize(existing)
+	existingPreview.value = getPreviewURL(existing, { size: PREVIEW_SIZE })?.toString()
+}, { immediate: true })
+
+watch(() => props.incoming, async (incoming, _, onCleanup) => {
+	let outdated = false
+	onCleanup(() => {
+		outdated = true
+	})
+
+	const file = await getFileOrNode(incoming)
+	if (outdated) {
+		return
+	}
+
+	revokeIncomingObjectURL()
 	if (file === null) {
+		incomingMTime.value = undefined
+		incomingSize.value = undefined
+		incomingPreview.value = undefined
 		return
 	}
 
 	incomingMTime.value = getMTime(file)
 	incomingSize.value = getSize(file)
-	incomingPreview.value = await getPreview(file)
-})
+	if (file instanceof File) {
+		incomingObjectURL = file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined
+		incomingPreview.value = incomingObjectURL
+	} else {
+		incomingPreview.value = getPreviewURL(file, { size: PREVIEW_SIZE })?.toString()
+	}
+}, { immediate: true })
+
+/**
+ * Release the object URL of the incoming local file, if any.
+ */
+function revokeIncomingObjectURL() {
+	if (incomingObjectURL) {
+		URL.revokeObjectURL(incomingObjectURL)
+		incomingObjectURL = undefined
+	}
+}
 
 /**
  * If the input is a filesystem file entry the file is loaded and returned.
@@ -136,45 +170,6 @@ function getMTime(input: INode | File): Date | undefined {
 	} else {
 		return input.mtime
 	}
-}
-
-/**
- * Get the preview url if possible.
- * For INode the server preview endpoint is used, for files a data URL is generated.
- *
- * @param input - The input file or node
- */
-async function getPreview(input: INode | File): Promise<string | undefined> {
-	if (input instanceof File) {
-		return await getFilePreview(input)
-	}
-	return getPreviewURL(input, { size: PREVIEW_SIZE })?.toString()
-}
-
-/**
- * Get a object url for a local file.
- *
- * @param file - The input file
- */
-async function getFilePreview(file: File): Promise<string | undefined> {
-	if (!file.type.startsWith('image/')) {
-		return undefined
-	}
-
-	const { resolve, promise } = Promise.withResolvers<string | undefined>()
-	const reader = new FileReader()
-	reader.onload = async (e) => {
-		const result = e?.target?.result
-		if (result instanceof ArrayBuffer) {
-			const blob = new Blob([result], { type: file.type })
-			const url = URL.createObjectURL(blob)
-			resolve(url)
-			return
-		}
-		resolve(undefined)
-	}
-	reader.readAsArrayBuffer(file)
-	return promise
 }
 
 /**
