@@ -24,8 +24,9 @@
   },
   "scripts": {
     "build:doc": "npm run dev && npm run doc",
-    "build": "vite --mode production build",
-    "dev": "vite --mode development build",
+    "build": "vite --mode production build && npm run build:types",
+    "build:types": "vue-tsc --project tsconfig.build.json",
+    "dev": "vite --mode development build && npm run build:types",
     "dev:watch": "vite --mode development build --watch",
     "doc": "typedoc --tsconfig tsconfig-typedoc.json --highlightLanguages vue --plugin typedoc-plugin-missing-exports --out dist/doc dist/index.d.ts dist/filepicker.d.ts && touch dist/doc/.nojekyll",
     "prerelease:format-changelog": "node build/format-changelog.mjs",
@@ -78,13 +79,16 @@
     "@nextcloud/browserslist-config": "^3.1.2",
     "@nextcloud/eslint-config": "^8.4.2",
     "@nextcloud/stylelint-config": "^3.2.2",
-    "@nextcloud/vite-config": "^1.7.2",
+    "@nextcloud/vite-config": "^3.0.0-beta.2",
     "@nextcloud/vue": "8.41.0",
     "@types/gettext-parser": "^9.0.0",
+    "@types/node": "^24.19.5",
+    "@vitejs/plugin-vue": "npm:@vitejs/plugin-vue2@^2.3.4",
     "@vitest/coverage-v8": "^5.0.5",
     "@vue/test-utils": "^1.3.6",
     "@vue/tsconfig": "~0.5.1",
     "core-js": "^3.51.0",
+    "esbuild": "^0.28.2",
     "gettext-extractor": "^4.0.6",
     "gettext-parser": "^9.1.1",
     "happy-dom": "^21.0.4",
@@ -94,10 +98,11 @@
     "typedoc-plugin-missing-exports": "^4.1.4",
     "typescript": "^5.9.3",
     "typescript-plugin-css-modules": "^5.2.0",
-    "vite": "^7.3.1",
+    "vite": "^8.4.3",
     "vitest": "^5.0.0",
     "vue-material-design-icons": "^5.4.0",
-    "vue-template-compiler": "^2.7.16"
+    "vue-template-compiler": "^2.7.16",
+    "vue-tsc": "^3.4.1"
   },
   "engines": {
     "node": "^20.0.0 || ^22.0.0 || ^24.0.0"
@@ -112,9 +117,15 @@
     ],
     "runtime": {
       "name": "node",
-      "version": "^24.0.0",
+      "version": "^24.11.0",
       "onFail": "error"
     }
+  },
+  "overrides": {
+    "@vitejs/plugin-vue": {
+      "vite": "$vite"
+    },
+    "rolldown": "~1.4.0"
   },
   "browserslist": [
     "extends @nextcloud/browserslist-config"
