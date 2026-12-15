@@ -140,26 +140,32 @@ interface _CachedContainer {
 	el: HTMLElement
 }
 
+/** ToastContainer instances mounted into custom host elements (`selector` option). */
+const _hostContainers = new WeakMap<HTMLElement, _CachedContainer>()
+
 /**
  * Get (or lazily create) the singleton ToastContainer Vue instance.
  * The instance is shared via a window-global so that multiple bundles of this
  * library loaded on the same page all show toasts in the same stack.
  *
  * If a CSS selector is provided (used in automated tests to attach the
- * container to a specific element), the singleton cache is bypassed and a new
- * instance is mounted inside the matching element.
+ * container to a specific element), one instance per matching element is
+ * used instead of the singleton.
  *
  * @param selector Optional CSS selector for the host element (testing only).
  * @return         The public API exposed by ToastContainer.
  */
 function _getOrCreateContainer(selector?: string): _ToastContainerAPI {
-	if (selector) {
-		const target = document.querySelector<HTMLElement>(selector)
-		if (target) {
-			const el = document.createElement('div')
-			target.appendChild(el)
-			return createApp(ToastContainer).mount(el) as unknown as _ToastContainerAPI
+	const host = selector ? document.querySelector<HTMLElement>(selector) : null
+	if (host) {
+		const cached = _hostContainers.get(host)
+		if (cached && host.contains(cached.el)) {
+			return cached.api
 		}
+
+		const container = _mountContainer(host)
+		_hostContainers.set(host, container)
+		return container.api
 	}
 
 	const g = window as typeof window & { [_CONTAINER_KEY]?: _CachedContainer }
@@ -168,11 +174,21 @@ function _getOrCreateContainer(selector?: string): _ToastContainerAPI {
 		return cached.api
 	}
 
+	const container = _mountContainer(document.body)
+	g[_CONTAINER_KEY] = container
+	return container.api
+}
+
+/**
+ * Mount a new ToastContainer instance as last child of the given element.
+ *
+ * @param parent The element to mount the container into.
+ */
+function _mountContainer(parent: HTMLElement): _CachedContainer {
 	const el = document.createElement('div')
-	document.body.appendChild(el)
+	parent.appendChild(el)
 	const api = createApp(ToastContainer).mount(el) as unknown as _ToastContainerAPI
-	g[_CONTAINER_KEY] = { api, el }
-	return api
+	return { api, el }
 }
 
 interface _InternalProps {
