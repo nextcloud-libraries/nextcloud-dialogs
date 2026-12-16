@@ -217,7 +217,7 @@ export class FilePickerBuilder<IsMultiSelect extends boolean> {
 			if (type === FilePickerType.Choose) {
 				let label = t('Choose')
 				if (nodes.length === 1) {
-					label = t('Choose {file}', { file: target })
+					label = t('Choose {file}', { file: { value: target, escape: false } })
 				} else if (this.multiSelect) {
 					label = n('Choose %n file', 'Choose %n files', nodes.length)
 				}
@@ -230,7 +230,7 @@ export class FilePickerBuilder<IsMultiSelect extends boolean> {
 			if (type === FilePickerType.CopyMove || type === FilePickerType.Copy) {
 				buttons.push({
 					callback: () => {},
-					label: target ? t('Copy to {target}', { target }) : t('Copy'),
+					label: target ? t('Copy to {target}', { target: { value: target, escape: false } }) : t('Copy'),
 					icon: IconCopy,
 					variant: type === FilePickerType.Copy ? 'primary' : 'secondary',
 				})
@@ -238,7 +238,7 @@ export class FilePickerBuilder<IsMultiSelect extends boolean> {
 			if (type === FilePickerType.CopyMove || type === FilePickerType.Move) {
 				buttons.push({
 					callback: () => {},
-					label: target ? t('Move to {target}', { target }) : t('Move'),
+					label: target ? t('Move to {target}', { target: { value: target, escape: false } }) : t('Move'),
 					icon: IconMove,
 					variant: 'primary', // move is always primary - also on copy-move
 				})

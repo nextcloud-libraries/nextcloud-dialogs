@@ -24,4 +24,7 @@ for (const data of __TRANSLATIONS__) {
 const gt = gtBuilder.build()
 
 export const n = gt.ngettext.bind(gt) as typeof gt.ngettext
-export const t = gt.gettext.bind(gt) as typeof gt.gettext
+export const t = gt.gettext.bind(gt) as (
+	original: string,
+	placeholders?: Record<string, string | number | { value: string | number, escape: boolean }>,
+) => string
