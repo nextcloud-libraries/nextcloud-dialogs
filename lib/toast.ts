@@ -72,6 +72,28 @@ function getToastTimeout(): number {
 	return TOAST_DEFAULT_TIMEOUT
 }
 
+/**
+ * Interface for defining buttons passed to the Toast component
+ * See NcDialogButton
+ */
+export interface IToastButton {
+	/** Label of the button */
+	label: string
+
+	/**
+	 * Callback on button click.
+	 * Return `false` to keep the toast open, any other value dismisses it.
+	 */
+	callback: (event: MouseEvent) => unknown | false
+
+	/**
+	 * Button type
+	 *
+	 * @see https://nextcloud-vue-components.netlify.app/#/Components/NcButton
+	 */
+	variant?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'warning' | 'success'
+}
+
 export interface ToastOptions {
 	/**
 	 * Defines the timeout in milliseconds after which the toast is closed. Set to -1 to have a persistent toast.
@@ -118,6 +140,11 @@ export interface ToastOptions {
 	 * By default, errors and undo toasts are announced assertive; others are polite.
 	 */
 	ariaLive?: ToastAriaLive
+
+	/**
+	 * Buttons to display along the toast
+	 */
+	buttons?: IToastButton[]
 }
 
 /**
@@ -201,7 +228,7 @@ interface _InternalProps {
 	selector: string | undefined
 	onRemove: (() => void) | undefined
 	onClick: (() => void) | undefined
-	onUndo: ((e: MouseEvent) => void) | undefined
+	buttons: IToastButton[]
 }
 
 /**
@@ -227,7 +254,7 @@ function _mountToast(internal: _InternalProps): ToastHandle {
 		noClose: !internal.close,
 		role: internal.role,
 		onClick: internal.onClick,
-		onUndo: internal.onUndo,
+		buttons: internal.buttons,
 		onDismiss: () => {
 			internal.onRemove?.()
 			app.unmount()
@@ -348,7 +375,7 @@ export function showMessage(data: string | Node, options?: ToastOptions): ToastH
 		selector: opts.selector,
 		onRemove: opts.onRemove,
 		onClick: opts.onClick,
-		onUndo: undefined,
+		buttons: opts.buttons ?? [],
 	})
 }
 
@@ -420,27 +447,22 @@ export function showUndo(text: string, onUndo: (e: MouseEvent) => void, options?
 		throw new Error('Please provide a valid onUndo method')
 	}
 
-	// UNDO defaults to assertive; the caller can override via the ariaLive option
-	const ariaLive = options?.ariaLive ?? ToastAriaLive.ASSERTIVE
-
-	const selector = options?.selector
-	if (ariaLive !== ToastAriaLive.OFF) {
-		_getOrCreateContainer(selector).announce(
-			text,
-			ariaLive === ToastAriaLive.ASSERTIVE ? 'assertive' : 'polite',
-		)
-	}
-
-	return _mountToast({
-		message: text,
+	// The UNDO type defaults to an assertive announcement in showMessage;
+	// the caller can override it via the ariaLive option
+	return showMessage(text, {
 		isHTML: false,
 		type: ToastType.UNDO,
 		timeout: TOAST_UNDO_TIMEOUT,
-		close: options?.close ?? true,
-		role: ariaLive === ToastAriaLive.ASSERTIVE ? 'alert' : 'status',
-		selector: options?.selector,
-		onRemove: options?.onRemove,
-		onClick: options?.onClick,
-		onUndo,
+		...options,
+		buttons: [
+			{
+				label: t('Undo'),
+				variant: 'tertiary',
+				callback: (event: MouseEvent) => {
+					onUndo(event)
+				},
+			},
+			...(options?.buttons ?? []),
+		],
 	})
 }
