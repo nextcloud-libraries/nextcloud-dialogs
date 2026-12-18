@@ -367,6 +367,47 @@ describe('dismissal', () => {
 })
 
 // ---------------------------------------------------------------------------
+// buttons option
+// ---------------------------------------------------------------------------
+
+describe('buttons option', () => {
+	test('clicking an attached button calls its callback and dismisses the toast', () => {
+		const callback = vi.fn()
+		const onClick = vi.fn()
+		showMessage('File uploaded', {
+			onClick,
+			buttons: [{ label: 'Open', callback }],
+		})
+
+		const button = Array.from(document.querySelectorAll('button'))
+			.find((btn) => btn.textContent?.trim() === 'Open') as HTMLButtonElement
+		expect(button).not.toBeUndefined()
+
+		button.click()
+
+		expect(callback).toHaveBeenCalledTimes(1)
+		expect(callback).toHaveBeenCalledWith(expect.any(MouseEvent))
+		// The click must not bubble up to the toast's own click handler
+		expect(onClick).not.toHaveBeenCalled()
+		expect(document.querySelector('[role="status"]')).toBeNull()
+	})
+
+	test('returning false from the callback keeps the toast open', () => {
+		const callback = vi.fn(() => false as const)
+		showMessage('File uploaded', {
+			buttons: [{ label: 'Open', callback }],
+		})
+
+		const button = Array.from(document.querySelectorAll('button'))
+			.find((btn) => btn.textContent?.trim() === 'Open') as HTMLButtonElement
+		button.click()
+
+		expect(callback).toHaveBeenCalledTimes(1)
+		expect(document.querySelector('[role="status"]')).not.toBeNull()
+	})
+})
+
+// ---------------------------------------------------------------------------
 // showUndo behaviour
 // ---------------------------------------------------------------------------
 

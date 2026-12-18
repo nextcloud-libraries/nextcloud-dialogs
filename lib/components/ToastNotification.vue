@@ -15,17 +15,6 @@
 			</span>
 		</template>
 
-		<!-- Undo: text + undo button -->
-		<template v-else-if="isUndo">
-			<span :class="$style.toastMessage">{{ message }}</span>
-			<NcButton
-				:class="$style.toastUndoButton"
-				variant="tertiary"
-				@click.stop="handleUndoClick">
-				{{ t('Undo') }}
-			</NcButton>
-		</template>
-
 		<!-- Default: plain string, HTML string, or arbitrary DOM Node -->
 		<template v-else>
 			<!-- eslint-disable-next-line vue/no-v-html -->
@@ -34,6 +23,16 @@
 			<!-- Node content is appended in onMounted -->
 			<span v-else ref="nodeRef" :class="$style.toastMessage" />
 		</template>
+
+		<!-- Action buttons -->
+		<NcButton
+			v-for="(button, index) in buttons"
+			:key="index"
+			:class="$style.toastButton"
+			:variant="button.variant ?? 'tertiary'"
+			@click.stop="handleButtonClick(button, $event)">
+			{{ button.label }}
+		</NcButton>
 
 		<!-- Close button -->
 		<NcButton
@@ -50,6 +49,8 @@
 </template>
 
 <script setup lang="ts">
+import type { IToastButton } from '../toast.ts'
+
 import { mdiClose } from '@mdi/js'
 import { computed, onMounted, onUnmounted, ref, useCssModule } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
@@ -73,18 +74,18 @@ const props = withDefaults(defineProps<{
 	role: 'alert' | 'status'
 	/** Optional click handler for the whole toast */
 	onClick?: () => void
-	/** Undo callback, only used when type is UNDO */
-	onUndo?: (event: MouseEvent) => void
+	/** Action buttons displayed along the message */
+	buttons?: IToastButton[]
 }>(), {
 	isHTML: false,
 	type: undefined,
 	noClose: false,
 	onClick: undefined,
-	onUndo: undefined,
+	buttons: () => [],
 })
 
 const emit = defineEmits<{
-	/** Emitted when the toast should be removed (close btn, timer, or undo) */
+	/** Emitted when the toast should be removed (close btn, timer, or action button) */
 	dismiss: []
 }>()
 
@@ -98,7 +99,6 @@ const style = useCssModule()
 const typeClass = computed(() => props.type ? style[`toast_${props.type.replace(/^toast-/, '')}`] : null)
 const isStringMessage = computed(() => typeof props.message === 'string')
 const isLoading = computed(() => props.type === ToastType.LOADING)
-const isUndo = computed(() => props.type === ToastType.UNDO)
 
 /** Remove the toast (clears the auto-dismiss timer and emits dismiss). */
 function dismiss(): void {
@@ -110,16 +110,19 @@ function dismiss(): void {
 }
 
 /**
- * Handle click on the undo button: stop propagation,
- * call the undo callback, and dismiss the toast.
+ * Handle click on an action button: stop propagation,
+ * call the button callback, and dismiss the toast
+ * unless the callback returned `false`.
  *
- * @param event The click event from the undo button
+ * @param button The clicked button definition
+ * @param event The click event from the button
  */
-function handleUndoClick(event: MouseEvent): void {
+function handleButtonClick(button: IToastButton, event: MouseEvent): void {
 	// Prevent the click from bubbling up to the toast's onClick handler
 	event.stopPropagation()
-	props.onUndo?.(event)
-	dismiss()
+	if (button.callback(event) !== false) {
+		dismiss()
+	}
 }
 
 onMounted(() => {
@@ -211,7 +214,7 @@ $spacing: 12px;
 
 .toastLoader,
 .toastClose,
-.toastUndoButton {
+.toastButton {
 	display: flex;
 	align-items: center;
 	margin-inline-start: $spacing;
