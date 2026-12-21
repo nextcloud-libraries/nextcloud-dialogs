@@ -189,7 +189,7 @@ msgid "No files matching your filter were found."
 msgstr "Inga filer som matchar ditt filter hittades."
 
 msgid "No matching files"
-msgstr "Inga matchande filer"
+msgstr "Inga filer som matchar sökningen"
 
 msgid "Please enter a name with at least 2 characters."
 msgstr "Ange ett namn med minst 2 tecken."
