@@ -16,6 +16,8 @@ import {
 	showWarning,
 	TOAST_DEFAULT_TIMEOUT,
 	TOAST_PERMANENT_TIMEOUT,
+	TOAST_UNDO_SEND_TIMEOUT,
+	TOAST_UNDO_TIMEOUT,
 	ToastAriaLive,
 	ToastType,
 } from './toast.ts'
@@ -400,6 +402,19 @@ describe('showUndo', () => {
 		expect(undoBtn).not.toBeUndefined()
 		expect(closeBtn).not.toBeNull()
 		expect(undoBtn).not.toBe(closeBtn)
+	})
+
+	test.each([
+		['the undo timeout by default', undefined, TOAST_UNDO_TIMEOUT],
+		['the timeout option', { timeout: TOAST_UNDO_SEND_TIMEOUT }, TOAST_UNDO_SEND_TIMEOUT],
+	])('auto-dismisses after %s', async (_, options, timeout) => {
+		showUndo('Message sent', vi.fn(), options)
+
+		await vi.advanceTimersByTimeAsync(timeout - 1)
+		expect(document.querySelector('[role="alert"]')).not.toBeNull()
+
+		await vi.advanceTimersByTimeAsync(1)
+		expect(document.querySelector('[role="alert"]')).toBeNull()
 	})
 })
 

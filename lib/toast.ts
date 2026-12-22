@@ -36,6 +36,8 @@ export enum ToastAriaLive {
 
 /** Timeout in ms of an undo toast */
 export const TOAST_UNDO_TIMEOUT = 10000
+/** Timeout in ms of an undo toast for sending a message, e.g. an email */
+export const TOAST_UNDO_SEND_TIMEOUT = 15000
 /** Default timeout in ms of toasts */
 export const TOAST_DEFAULT_TIMEOUT = 7000
 /** Timeout value to show a toast permanently */
@@ -435,7 +437,7 @@ export function showUndo(text: string, onUndo: (e: MouseEvent) => void, options?
 		message: text,
 		isHTML: false,
 		type: ToastType.UNDO,
-		timeout: TOAST_UNDO_TIMEOUT,
+		timeout: options?.timeout ?? TOAST_UNDO_TIMEOUT,
 		close: options?.close ?? true,
 		role: ariaLive === ToastAriaLive.ASSERTIVE ? 'alert' : 'status',
 		selector: options?.selector,

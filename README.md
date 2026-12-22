@@ -67,7 +67,12 @@ Ordinary toasts (success, error, warning, info, and bare messages) use the user-
 from the theming capabilities (`theming.toastTimeout`) when available, and fall back to
 `TOAST_DEFAULT_TIMEOUT` (7 seconds) otherwise.
 
-Loading toasts stay permanent until hidden manually, and undo toasts keep their fixed undo duration.
+Loading toasts stay permanent until hidden manually, and undo toasts use `TOAST_UNDO_TIMEOUT` (10 seconds)
+unless a `timeout` is passed. Use `TOAST_UNDO_SEND_TIMEOUT` (15 seconds) when the toast allows to undo sending a message:
+
+```
+showUndo('Message will be sent in 15 seconds', onUndo, { timeout: TOAST_UNDO_SEND_TIMEOUT })
+```
 
 A full list of available options can be found in the [documentation](https://nextcloud-libraries.github.io/nextcloud-dialogs/).
 
