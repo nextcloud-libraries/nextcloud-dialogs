@@ -5,7 +5,7 @@
 
 import type { INode } from '@nextcloud/files'
 
-import { Folder } from '@nextcloud/files'
+import { Folder, Permission } from '@nextcloud/files'
 import { shallowMount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ref, shallowRef } from 'vue'
@@ -109,5 +109,44 @@ describe('FilePicker', () => {
 
 		const buttons = wrapper.getComponent({ name: 'NcDialog' }).props('buttons') as Array<{ disabled: boolean }>
 		expect(buttons[0]!.disabled).toBe(true)
+	})
+
+	describe('"New" menu', () => {
+		const global = { stubs: { NcDialog: { template: '<div><slot /></div>' } } }
+
+		function showsMenu(permissions: number, quota?: number) {
+			dav.folder = shallowRef(new Folder({
+				owner: 'admin',
+				source: 'http://example.com/remote.php/dav/files/admin/folder',
+				root: '/files/admin',
+				permissions,
+				attributes: quota === undefined ? {} : { 'quota-available-bytes': quota },
+			})) as never
+			const wrapper = shallowMount(FilePicker, {
+				props: { name: 'Test picker', buttons: [] },
+				global,
+			})
+			return wrapper.findComponent({ name: 'FilePickerBreadcrumbs' }).props('showMenu')
+		}
+
+		it('is shown if the folder allows creating nodes', () => {
+			expect(showsMenu(Permission.ALL, 1024)).toBe(true)
+			expect(showsMenu(Permission.ALL, -3)).toBe(true)
+			expect(showsMenu(Permission.ALL)).toBe(true)
+		})
+
+		it('is hidden without create permission', () => {
+			expect(showsMenu(Permission.READ)).toBe(false)
+		})
+
+		it('is hidden if there is no quota left', () => {
+			expect(showsMenu(Permission.ALL, 0)).toBe(false)
+		})
+
+		it('is hidden with `noMenu`', () => {
+			dav.folder = shallowRef(new Folder({ owner: 'admin', source: 'http://example.com/remote.php/dav/files/admin/folder', root: '/files/admin', permissions: Permission.ALL })) as never
+			const wrapper = shallowMount(FilePicker, { props: { name: 'Test picker', buttons: [], noMenu: true }, global })
+			expect(wrapper.findComponent({ name: 'FilePickerBreadcrumbs' }).props('showMenu')).toBe(false)
+		})
 	})
 })

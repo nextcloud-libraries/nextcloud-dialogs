@@ -11,6 +11,9 @@
     "url": "https://github.com/nextcloud-libraries/nextcloud-dialogs"
   },
   "license": "AGPL-3.0-or-later",
+  "sideEffects": [
+    "*.css"
+  ],
   "type": "module",
   "exports": {
     ".": {
@@ -54,45 +57,44 @@
     "@nextcloud/browser-storage": "^0.5.0",
     "@nextcloud/capabilities": "^1.2.1",
     "@nextcloud/event-bus": "^3.3.3",
-    "@nextcloud/files": "^4.1.1",
+    "@nextcloud/files": "^4.2.1",
     "@nextcloud/initial-state": "^3.0.0",
-    "@nextcloud/l10n": "^3.4.1",
+    "@nextcloud/l10n": "^3.5.0",
+    "@nextcloud/logger": "^3.0.3",
     "@nextcloud/paths": "^3.1.0",
     "@nextcloud/router": "^3.2.0",
     "@nextcloud/sharing": "^0.4.0",
     "@nextcloud/vue": "^9.14.0",
-    "@vueuse/core": "^15.1.0",
     "p-queue": "^10.0.0",
-    "vue": "^3.5.46",
-    "webdav": "^5.11.0"
+    "vue": "^3.5.47"
   },
   "devDependencies": {
     "@mdi/svg": "^7.4.47",
     "@nextcloud/browserslist-config": "^3.1.2",
     "@nextcloud/eslint-config": "^9.0.1",
-    "@nextcloud/logger": "^3.0.3",
     "@nextcloud/stylelint-config": "^3.2.2",
     "@nextcloud/vite-config": "^3.0.0-beta.1",
     "@testing-library/vue": "^8.1.0",
     "@types/gettext-parser": "^9.0.0",
-    "@vitest/coverage-v8": "^5.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.4.6",
     "@vue/tsconfig": "^0.9.1",
     "core-js": "^3.51.0",
     "gettext-extractor": "^4.0.6",
-    "gettext-parser": "^10.0.0",
+    "gettext-parser": "^10.0.4",
     "happy-dom": "^21.0.1",
-    "sass": "^1.108.2",
+    "sass": "^1.109.0",
     "stylelint": "^17.15.0",
     "tslib": "^2.9.1",
     "typedoc": "^0.28.20",
     "typedoc-plugin-missing-exports": "^4.1.4",
     "typescript": "^6.0.3",
     "typescript-plugin-css-modules": "^5.3.1",
-    "vite": "^8.3.8",
+    "vite": "^8.4.2",
     "vitest": "^5.0.0",
     "vue-material-design-icons": "^5.4.0",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.4.2",
+    "webdav": "^5.12.0"
   },
   "engines": {
     "node": "^22.18 || ^24 || >=26"

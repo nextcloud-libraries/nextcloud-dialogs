@@ -417,6 +417,37 @@ describe('selector option', () => {
 
 		expect(host.querySelector('[role="status"]')).not.toBeNull()
 	})
+
+	test('reuses one container per host element', async () => {
+		const host = document.createElement('div')
+		host.id = 'custom-toast-host'
+		document.body.appendChild(host)
+
+		showInfo('First', { selector: '#custom-toast-host' })
+		showInfo('Second', { selector: '#custom-toast-host' })
+		await waitForAnnouncement()
+
+		expect(host.children).toHaveLength(1)
+		expect(host.querySelectorAll('[aria-live="polite"]')).toHaveLength(1)
+		expect(host.querySelector('[aria-live="polite"]')?.textContent).toBe('Info: FirstInfo: Second')
+
+		const toasts = host.querySelectorAll('[role="status"]')
+		expect(toasts).toHaveLength(2)
+		expect(toasts[0].parentElement?.parentElement).toBe(toasts[1].parentElement?.parentElement)
+	})
+
+	test('mounts a new container if the previous one was removed from the host', () => {
+		const host = document.createElement('div')
+		host.id = 'custom-toast-host'
+		document.body.appendChild(host)
+
+		showMessage('First', { selector: '#custom-toast-host' })
+		host.innerHTML = ''
+		showMessage('Second', { selector: '#custom-toast-host' })
+
+		expect(host.children).toHaveLength(1)
+		expect(host.querySelector('[role="status"]')?.textContent?.trim()).toBe('Second')
+	})
 })
 
 // ---------------------------------------------------------------------------
