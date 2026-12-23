@@ -25,8 +25,11 @@ function labels(type: FilePickerType, name: string): string[] {
 	return picker.buttons([folder], '/folder', 'files').map((button) => button.label)
 }
 
-test('legacy picker buttons show file names as plain text', () => {
-	const name = 'Tom\'s files & notes'
+test.each([
+	'Tom\'s files & notes',
+	'Q1 < Q2 & Q3',
+	'<img src=x> $& {target}',
+])('legacy picker buttons show the file name %s as plain text', (name) => {
 	expect(labels(FilePickerType.Choose, name)).toEqual([`Choose ${name}`])
 	expect(labels(FilePickerType.Copy, name)).toEqual([`Copy to ${name}`])
 	expect(labels(FilePickerType.Move, name)).toEqual([`Move to ${name}`])
