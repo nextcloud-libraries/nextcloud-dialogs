@@ -212,12 +212,13 @@ export class FilePickerBuilder<IsMultiSelect extends boolean> {
 		this.buttons = (nodes, path) => {
 			const buttons: IFilePickerButton[] = []
 			const node = nodes[0]
+			// Labels are rendered as text, so the name is inserted after translating: `t` escapes or sanitizes placeholders as HTML
 			const target = node?.displayname || basename(path)
 
 			if (type === FilePickerType.Choose) {
 				let label = t('Choose')
 				if (nodes.length === 1) {
-					label = t('Choose {file}', { file: target })
+					label = t('Choose {file}').replace('{file}', () => target)
 				} else if (this.multiSelect) {
 					label = n('Choose %n file', 'Choose %n files', nodes.length)
 				}
@@ -230,7 +231,7 @@ export class FilePickerBuilder<IsMultiSelect extends boolean> {
 			if (type === FilePickerType.CopyMove || type === FilePickerType.Copy) {
 				buttons.push({
 					callback: () => {},
-					label: target ? t('Copy to {target}', { target }) : t('Copy'),
+					label: target ? t('Copy to {target}').replace('{target}', () => target) : t('Copy'),
 					icon: IconCopy,
 					variant: type === FilePickerType.Copy ? 'primary' : 'secondary',
 				})
@@ -238,7 +239,7 @@ export class FilePickerBuilder<IsMultiSelect extends boolean> {
 			if (type === FilePickerType.CopyMove || type === FilePickerType.Move) {
 				buttons.push({
 					callback: () => {},
-					label: target ? t('Move to {target}', { target }) : t('Move'),
+					label: target ? t('Move to {target}').replace('{target}', () => target) : t('Move'),
 					icon: IconMove,
 					variant: 'primary', // move is always primary - also on copy-move
 				})
