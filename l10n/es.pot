@@ -1,17 +1,20 @@
-# 
 # Translators:
 # John Molakvoæ <skjnldsv@protonmail.com>, 2023
 # FranciscoFJ <dev-ooo@satel-sa.com>, 2023
-# Mark Ziegler <mark.ziegler@rakekniven.de>, 2024
 # Julio C. Ortega, 2025
+# Eidy Estupiñan Varona <eidyev@gmail.com>, 2026
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Julio C. Ortega, 2025\n"
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
 "Language-Team: Spanish (https://app.transifex.com/nextcloud/teams/64236/es/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: es\n"
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+
+msgid "\"{char}\" is not allowed inside a folder name."
+msgstr "\"{char}\" no está permitido dentro de un nombre de carpeta"
 
 msgid "\"{char}\" is not allowed inside a name."
 msgstr "\"{char}\" no está permitido dentro de un nombre."
@@ -19,23 +22,25 @@ msgstr "\"{char}\" no está permitido dentro de un nombre."
 msgid "\"{extension}\" is not an allowed name."
 msgstr "\"{extension}\" no es un nombre permitido."
 
-msgid "\"{name}\" is an invalid folder name."
-msgstr "\"{name}\" es un nombre de carpeta no válido."
-
-msgid "\"{name}\" is not an allowed folder name"
-msgstr "\"{name}\" no es un nombre de carpeta permitido"
+msgid "\"{segment}\" is a reserved name and not allowed for folder names."
+msgstr ""
+"\"{segment}\" es un nombre reservado y no está permitido para nombres de "
+"carpetas"
 
 msgid "\"{segment}\" is a reserved name and not allowed."
 msgstr "\"{segment}\" es un nombre reservado y no está permitido."
 
-msgid "\"/\" is not allowed inside a folder name."
-msgstr "\"/\" no está permitido dentro del nombre de una carpeta."
-
 msgid "All files"
 msgstr "Todos los archivos"
 
+msgid "An item with the same name already exists in {dirname}."
+msgstr "Ya existe un elemento con el mismo nombre en {dirname}."
+
 msgid "Cancel"
 msgstr "Cancelar"
+
+msgid "Cancel the entire operation"
+msgstr "Cancelar toda la operación"
 
 msgid "Choose"
 msgstr "Seleccionar"
@@ -48,6 +53,15 @@ msgid_plural "Choose %n files"
 msgstr[0] "Elige %n archivo"
 msgstr[1] "Elige %n archivos"
 msgstr[2] "Seleccione %n archivos"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Confirm"
+msgstr "Confirmar"
+
+msgid "Continue"
+msgstr "Continuar"
 
 msgid "Copy"
 msgstr "Copiar"
@@ -73,6 +87,22 @@ msgstr "Selector de vista actual"
 msgid "Enter your name"
 msgstr "Ingrese su nombre"
 
+msgid "Error: {message}"
+msgstr "Error: {message}"
+
+msgid "Existing files"
+msgstr "Archivos existentes"
+
+msgid ""
+"Existing files and folders will be deleted if not selected. If both are "
+"chosen, they will be renamed."
+msgstr ""
+"Los archivos y carpetas existentes se eliminarán si no se seleccionan. Si se"
+" eligen ambos, se les cambiará el nombre."
+
+msgid "Existing version"
+msgstr "Versión existente"
+
 msgid "Failed to set nickname."
 msgstr "Fallo al establecer apodo."
 
@@ -88,8 +118,8 @@ msgstr "Los archivos y carpetas que modificó recientemente aparecerán aquí."
 msgid "Filter file list"
 msgstr "Filtrar lista de archivos"
 
-msgid "Folder name cannot be empty."
-msgstr "El nombre de la carpeta no puede estar vacío."
+msgid "Folder names must not end with \"{extension}\"."
+msgstr "Los nombres de carpeta no deben terminar en \"{extension}\"."
 
 msgid "Guest identification"
 msgstr "Identificación de invitado"
@@ -97,8 +127,26 @@ msgstr "Identificación de invitado"
 msgid "Home"
 msgstr "Inicio"
 
+msgid "Info: {message}"
+msgstr "Información: {message}"
+
+msgid "Invalid folder name."
+msgstr "Nombre de carpeta no válido."
+
 msgid "Invalid name."
 msgstr "Nombre inválido."
+
+msgid ""
+"Items with the same name already exist in {dirname}, select which to keep."
+msgstr ""
+"Ya existen elementos con el mismo nombre en {dirname}; seleccione cuáles "
+"desea conservar."
+
+msgid "Keep both"
+msgstr "Conservar ambos"
+
+msgid "Last modified date unknown"
+msgstr "Fecha de última modificación desconocida"
 
 msgid "Modified"
 msgstr "Modificado"
@@ -112,6 +160,9 @@ msgstr "Mover a {target}"
 msgid "Name"
 msgstr "Nombre"
 
+msgid "Names may be at most 64 characters long."
+msgstr "Los nombres pueden tener como máximo 64 caracteres."
+
 msgid "Names must not be empty."
 msgstr "Los nombres no deben estar vacíos."
 
@@ -124,11 +175,17 @@ msgstr "Los nombres no deben iniciar con un punto."
 msgid "New"
 msgstr "Nuevo"
 
+msgid "New files"
+msgstr "Archivos nuevos"
+
 msgid "New folder"
 msgstr " Nueva carpeta"
 
 msgid "New folder name"
 msgstr "Nuevo nombre de carpeta"
+
+msgid "New version"
+msgstr "Nueva versión"
 
 msgid "No files in here"
 msgstr "No hay archivos aquí"
@@ -145,11 +202,23 @@ msgstr "Por favor, ingrese un nombre con al menos 2 caracteres."
 msgid "Recent"
 msgstr "Reciente"
 
+msgid "Replace"
+msgstr "Reemplazar"
+
+msgid "Select all checkboxes"
+msgstr "Seleccionar todas las casillas de verificación"
+
 msgid "Select all entries"
 msgstr "Seleccionar todas las entradas"
 
 msgid "Select entry"
 msgstr "Seleccionar entrada"
+
+msgid "Select file to keep"
+msgstr "Seleccione el archivo que desea conservar"
+
+msgid "Select files to keep"
+msgstr "Seleccione los archivos que desea conservar"
 
 msgid "Select the row for {nodename}"
 msgstr "Seleccione la fila para {nodename}"
@@ -157,14 +226,46 @@ msgstr "Seleccione la fila para {nodename}"
 msgid "Size"
 msgstr "Tamaño"
 
+msgid "Skip %n file"
+msgid_plural "Skip %n files"
+msgstr[0] "Omitir %n archivo"
+msgstr[1] "Omitir %n archivos"
+msgstr[2] "Omitir %n archivos"
+
 msgid "Submit name"
 msgstr "Enviar nombre"
+
+msgid "Success: {message}"
+msgstr "Éxito: {message}"
 
 msgid "Undo"
 msgstr "Deshacer"
 
 msgid "Upload some content or sync with your devices!"
 msgstr "¡Cargue algún contenido o sincronice con sus dispositivos!"
+
+msgid "Warning: {message}"
+msgstr "Advertencia: {message}"
+
+msgid ""
+"When a new folder is selected, any conflicting files within it will also be "
+"overwritten."
+msgstr ""
+"Si se selecciona una carpeta nueva, también se sobrescribirán los archivos "
+"en conflicto que contenga."
+
+msgid ""
+"When a new folder is selected, any files within it will also be overwritten."
+msgstr ""
+"Si se selecciona una carpeta nueva, también se sobrescribirán todos los "
+"archivos que contenga."
+
+msgid ""
+"When a new folder is selected, the content is written into the existing "
+"folder and a recursive conflict resolution is performed."
+msgstr ""
+"Si se selecciona una carpeta nueva, el contenido se escribe en la carpeta "
+"existente y se resuelven los conflictos de forma recursiva."
 
 msgid "You are currently identified as {nickname}."
 msgstr "Ud. se encuentra identificado actualmente como {nickname}."
@@ -174,3 +275,9 @@ msgstr "Ud. no se encuentra identificado actualmente."
 
 msgid "You cannot leave the name empty."
 msgstr "No puede dejar el nombre vacío."
+
+msgid "You need to choose at least one conflict solution"
+msgstr "Debe elegir al menos una solución para el conflicto"
+
+msgid "You need to select at least one version of each file to continue."
+msgstr "Debe seleccionar al menos una versión de cada archivo para continuar."
