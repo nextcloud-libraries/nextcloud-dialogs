@@ -1,0 +1,278 @@
+# Translators:
+# John Molakvoæ <skjnldsv@protonmail.com>, 2023
+# Főnyedi Áron <sajtman@gmail.com>, 2023
+# Gyuris Gellért <jobel@ujevangelizacio.hu>, 2024
+# János Schrempf <schrempf.janos@gmail.com>, 2025
+# Balázs Meskó <meskobalazs@mailbox.org>, 2026
+# Zoltan KIss, 2026
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
+# 
+msgid ""
+msgstr ""
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
+"Language-Team: Hungarian (Hungary) (https://app.transifex.com/nextcloud/teams/64236/hu_HU/)\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu_HU\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "\"{char}\" is not allowed inside a folder name."
+msgstr "A(z) „{char}” nem engedélyezett egy mappanévben."
+
+msgid "\"{char}\" is not allowed inside a name."
+msgstr "A(z) „{char}” nem engedélyezett egy névben."
+
+msgid "\"{extension}\" is not an allowed name."
+msgstr "A(z) „{extension}” nem engedélyezett név."
+
+msgid "\"{segment}\" is a reserved name and not allowed for folder names."
+msgstr "A(z) „{segment}” foglalt név, és nem engedélyezett a mappanevekben."
+
+msgid "\"{segment}\" is a reserved name and not allowed."
+msgstr "A(z) „{segment}” foglalt név, és nem engedélyezett."
+
+msgid "All files"
+msgstr "Összes fájl"
+
+msgid "An item with the same name already exists in {dirname}."
+msgstr "Már létezik ilyen nevű elem itt: {dirname}."
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Cancel the entire operation"
+msgstr "Egész művelet megszakítása"
+
+msgid "Choose"
+msgstr "Kiválasztás"
+
+msgid "Choose {file}"
+msgstr "{file} kiválasztása"
+
+msgid "Choose %n file"
+msgid_plural "Choose %n files"
+msgstr[0] "%n fájl kiválasztása"
+msgstr[1] "%n fájl kiválasztása"
+
+msgid "Close"
+msgstr "Bezár"
+
+msgid "Confirm"
+msgstr "Megerősítés"
+
+msgid "Continue"
+msgstr "Folytatás"
+
+msgid "Copy"
+msgstr "Másolás"
+
+msgid "Copy to {target}"
+msgstr "Másolás ide: {target}"
+
+msgid "Could not create the new folder"
+msgstr "Nem lehet létrehozni az új mappát"
+
+msgid "Could not load files settings"
+msgstr "Nem lehet betölteni a fájlok beállításait"
+
+msgid "Could not load files views"
+msgstr "Nem lehet betölteni a fájlok nézeteit"
+
+msgid "Create directory"
+msgstr "Mappa létrehozása"
+
+msgid "Current view selector"
+msgstr "Jelenlegi nézet választója"
+
+msgid "Enter your name"
+msgstr "Adja meg a nevét"
+
+msgid "Error: {message}"
+msgstr "{message} hiba."
+
+msgid "Existing files"
+msgstr "Meglévő fileok."
+
+msgid ""
+"Existing files and folders will be deleted if not selected. If both are "
+"chosen, they will be renamed."
+msgstr ""
+"A meglévő fájlok és mappák törlődnek, ha nincsenek kiválasztva. Ha mindkettő"
+" ki van választva, átnevezésre kerülnek."
+
+msgid "Existing version"
+msgstr "Meglévő verzió"
+
+msgid "Failed to set nickname."
+msgstr "Nem sikerült a becenév beállítása."
+
+msgid "Favorites"
+msgstr "Kedvencek"
+
+msgid "Files and folders you mark as favorite will show up here."
+msgstr "A kedvencként megjelölt fájlok és mappák itt jelennek meg."
+
+msgid "Files and folders you recently modified will show up here."
+msgstr "A nemrég módosított fájlok és mappák itt jelennek meg."
+
+msgid "Filter file list"
+msgstr "Fájllista szűrése"
+
+msgid "Folder names must not end with \"{extension}\"."
+msgstr "A mappanevek nem végződhetnek ezzel: „{extension}”."
+
+msgid "Guest identification"
+msgstr "Vendégazonosítás"
+
+msgid "Home"
+msgstr "Kezdőlap"
+
+msgid "Info: {message}"
+msgstr "Információ: {message}"
+
+msgid "Invalid folder name."
+msgstr "Érvénytelen mappanév."
+
+msgid "Invalid name."
+msgstr "Érvénytelen név."
+
+msgid ""
+"Items with the same name already exist in {dirname}, select which to keep."
+msgstr ""
+"Már léteznek ilyen nevű elemek itt: {dirname}. Válassza ki, melyeket tartja "
+"meg."
+
+msgid "Keep both"
+msgstr "Mindkettő megtartása"
+
+msgid "Last modified date unknown"
+msgstr "Legutóbbi módosítás ideje ismeretlen"
+
+msgid "Modified"
+msgstr "Módosítva"
+
+msgid "Move"
+msgstr "Áthelyezés"
+
+msgid "Move to {target}"
+msgstr "Áthelyezés ide: {target}"
+
+msgid "Name"
+msgstr "Név"
+
+msgid "Names may be at most 64 characters long."
+msgstr "A nevek legfeljebb 64 karakter hosszúak lehetnek."
+
+msgid "Names must not be empty."
+msgstr "A nevek nem lehetnek üresek."
+
+msgid "Names must not end with \"{extension}\"."
+msgstr "A nevek nem végződhetnek ezzel: „{extension}”."
+
+msgid "Names must not start with a dot."
+msgstr "A nevek nem kezdődhetnek ponttal."
+
+msgid "New"
+msgstr "Új"
+
+msgid "New files"
+msgstr "Új file"
+
+msgid "New folder"
+msgstr "Új mappa"
+
+msgid "New folder name"
+msgstr "Új mappa neve"
+
+msgid "New version"
+msgstr "Új verzió"
+
+msgid "No files in here"
+msgstr "Itt nincsenek fájlok"
+
+msgid "No files matching your filter were found."
+msgstr "Nincs a szűrési feltételeknek megfelelő fájl."
+
+msgid "No matching files"
+msgstr "Nincs ilyen fájl"
+
+msgid "Please enter a name with at least 2 characters."
+msgstr "Legalább 2 karakteres nevet adjon meg."
+
+msgid "Recent"
+msgstr "Legutóbbi"
+
+msgid "Replace"
+msgstr "Csere"
+
+msgid "Select all checkboxes"
+msgstr "Összes jelölőmező bepipálása"
+
+msgid "Select all entries"
+msgstr "Összes bejegyzés kijelölése"
+
+msgid "Select entry"
+msgstr "Bejegyzés kijelölése"
+
+msgid "Select file to keep"
+msgstr "Válassza ki a megtartandó fájlt"
+
+msgid "Select files to keep"
+msgstr "Válassza ki a megtartandó fájlokat"
+
+msgid "Select the row for {nodename}"
+msgstr "Válasszon sort a következőnek: {nodename}"
+
+msgid "Size"
+msgstr "Méret"
+
+msgid "Skip %n file"
+msgid_plural "Skip %n files"
+msgstr[0] "%n fájl kihagyása"
+msgstr[1] "%n fájl kihagyása"
+
+msgid "Submit name"
+msgstr "Név beküldése"
+
+msgid "Success: {message}"
+msgstr "Sikeres: {message}"
+
+msgid "Undo"
+msgstr "Visszavonás"
+
+msgid "Upload some content or sync with your devices!"
+msgstr "Töltsön fel tartalmat, vagy szinkronizáljon az eszközeivel!"
+
+msgid "Warning: {message}"
+msgstr "Figyelmeztetés: {message}"
+
+msgid ""
+"When a new folder is selected, any conflicting files within it will also be "
+"overwritten."
+msgstr "Új mappa kiválasztásakor a benne lévő ütköző fájlok is felülíródnak."
+
+msgid ""
+"When a new folder is selected, any files within it will also be overwritten."
+msgstr "Új mappa kiválasztásakor a benne lévő összes fájl is felülíródik."
+
+msgid ""
+"When a new folder is selected, the content is written into the existing "
+"folder and a recursive conflict resolution is performed."
+msgstr ""
+"Új mappa kiválasztásakor a tartalom a meglévő mappába íródik, és az "
+"ütközések rekurzívan lesznek feloldva."
+
+msgid "You are currently identified as {nickname}."
+msgstr "Jelenleg ekként van azonosítva: {nickname}."
+
+msgid "You are currently not identified."
+msgstr "Jelenleg nincs azonosítva."
+
+msgid "You cannot leave the name empty."
+msgstr "A nevet nem hagyhatja üresen."
+
+msgid "You need to choose at least one conflict solution"
+msgstr "Legalább egy ütközéskezelési megoldást kell választania"
+
+msgid "You need to select at least one version of each file to continue."
+msgstr ""
+"A folytatáshoz az összes fájlnak legalább egy verzióját ki kell választania."
