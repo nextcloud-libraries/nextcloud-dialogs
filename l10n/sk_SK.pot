@@ -1,0 +1,282 @@
+# Translators:
+# John Molakvoæ <skjnldsv@protonmail.com>, 2023
+# Stanislav Prekop <prekop3@gmail.com>, 2024
+# Linker Linker <linkermail@gmail.com>, 2024
+# Anton Krajcik <vawaver@gmail.com>, 2025
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
+# 
+msgid ""
+msgstr ""
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
+"Language-Team: Slovak (Slovakia) (https://app.transifex.com/nextcloud/teams/64236/sk_SK/)\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sk_SK\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n == 1 ? 0 : n % 1 == 0 && n >= 2 && n <= 4 ? 1 : n % 1 != 0 ? 2: 3);\n"
+
+msgid "\"{char}\" is not allowed inside a folder name."
+msgstr "\"{char}\" nie je povolené v názve priečinka."
+
+msgid "\"{char}\" is not allowed inside a name."
+msgstr "\"{char}\" nie je povolené v rámci mena."
+
+msgid "\"{extension}\" is not an allowed name."
+msgstr "\"{extension}\" nie je povolený názov."
+
+msgid "\"{segment}\" is a reserved name and not allowed for folder names."
+msgstr ""
+"„{segment}“ je rezervované meno a nie je povolené na názvy priečinkov."
+
+msgid "\"{segment}\" is a reserved name and not allowed."
+msgstr "\"{segment}\" je rezervované meno a nie je povolené."
+
+msgid "All files"
+msgstr "Všetky súbory"
+
+msgid "An item with the same name already exists in {dirname}."
+msgstr "Položka s rovnakým názvom už existuje v {dirname}."
+
+msgid "Cancel"
+msgstr "Zrušiť"
+
+msgid "Cancel the entire operation"
+msgstr "Zrušiť celú operáciu"
+
+msgid "Choose"
+msgstr "Vybrať"
+
+msgid "Choose {file}"
+msgstr "Vybrať {súbor}"
+
+msgid "Choose %n file"
+msgid_plural "Choose %n files"
+msgstr[0] "Vybraný %n súbor"
+msgstr[1] "Vybrané %n súbory"
+msgstr[2] "Vybraných %n súborov"
+msgstr[3] "Vybraných %n súborov"
+
+msgid "Close"
+msgstr "Zavrieť"
+
+msgid "Confirm"
+msgstr "Potvrdiť"
+
+msgid "Continue"
+msgstr "Pokračovať"
+
+msgid "Copy"
+msgstr "Kopírovať"
+
+msgid "Copy to {target}"
+msgstr "Kopírovať do {umiestnenia}"
+
+msgid "Could not create the new folder"
+msgstr "Nepodarilo sa vytvoriť nový priečinok"
+
+msgid "Could not load files settings"
+msgstr "Nepodarilo sa načítať nastavenia súborov"
+
+msgid "Could not load files views"
+msgstr "Nepodarilo sa načítať pohľady súborov"
+
+msgid "Create directory"
+msgstr "Vytvoriť adresár"
+
+msgid "Current view selector"
+msgstr "Výber aktuálneho zobrazenia"
+
+msgid "Enter your name"
+msgstr "Zadajte svoje meno"
+
+msgid "Error: {message}"
+msgstr "Chyba: {message}"
+
+msgid "Existing files"
+msgstr "Existujúce súbory"
+
+msgid ""
+"Existing files and folders will be deleted if not selected. If both are "
+"chosen, they will be renamed."
+msgstr ""
+"Existujúce súbory a priečinky budú odstránené, ak ich nevyberiete. Ak "
+"vyberiete obe verzie, budú premenované."
+
+msgid "Existing version"
+msgstr "Existujúca verzia"
+
+msgid "Failed to set nickname."
+msgstr "Nepodarilo sa nastaviť prezývku."
+
+msgid "Favorites"
+msgstr "Obľúbené"
+
+msgid "Files and folders you mark as favorite will show up here."
+msgstr "Tu sa zobrazia súbory a priečinky, ktoré označíte ako obľúbené."
+
+msgid "Files and folders you recently modified will show up here."
+msgstr "Tu sa zobrazia súbory a priečinky, ktoré ste nedávno upravili."
+
+msgid "Filter file list"
+msgstr "Filtrovať zoznam súborov"
+
+msgid "Folder names must not end with \"{extension}\"."
+msgstr "Názvy priečinkov nesmú končiť na \"{extension}\"."
+
+msgid "Guest identification"
+msgstr "Identifikácia hosťa"
+
+msgid "Home"
+msgstr "Domov"
+
+msgid "Info: {message}"
+msgstr "Informácia: {message}"
+
+msgid "Invalid folder name."
+msgstr "Neplatný názov priečinka."
+
+msgid "Invalid name."
+msgstr "Neplatné meno."
+
+msgid ""
+"Items with the same name already exist in {dirname}, select which to keep."
+msgstr ""
+"Položky s rovnakým názvom už existujú v {dirname}, vyberte, ktoré chcete "
+"ponechať."
+
+msgid "Keep both"
+msgstr "Ponechať obe"
+
+msgid "Last modified date unknown"
+msgstr "Posledná zmena dátumu neznáma"
+
+msgid "Modified"
+msgstr "Upravené"
+
+msgid "Move"
+msgstr "Prejsť"
+
+msgid "Move to {target}"
+msgstr "Prejsť na {umiestnenie}"
+
+msgid "Name"
+msgstr "Názov"
+
+msgid "Names may be at most 64 characters long."
+msgstr "Mená môžu mať maximálne 64 znakov."
+
+msgid "Names must not be empty."
+msgstr "Mená nesmú byť prázdne."
+
+msgid "Names must not end with \"{extension}\"."
+msgstr "Mená nesmú končiť \"{extension}\"."
+
+msgid "Names must not start with a dot."
+msgstr "Mená nesmú začínať bodkou."
+
+msgid "New"
+msgstr "Pridať"
+
+msgid "New files"
+msgstr "Nové súbory"
+
+msgid "New folder"
+msgstr "Pridať priečinok"
+
+msgid "New folder name"
+msgstr "Pridať názov priečinka"
+
+msgid "New version"
+msgstr "Nová verzia"
+
+msgid "No files in here"
+msgstr "Nie sú tu žiadne súbory"
+
+msgid "No files matching your filter were found."
+msgstr "Nenašli sa žiadne súbory zodpovedajúce vášmu filtru."
+
+msgid "No matching files"
+msgstr "Žiadne zodpovedajúce súbory"
+
+msgid "Please enter a name with at least 2 characters."
+msgstr "Zadajte meno s aspoň 2 znakmi."
+
+msgid "Recent"
+msgstr "Nedávne"
+
+msgid "Replace"
+msgstr "Nahradiť"
+
+msgid "Select all checkboxes"
+msgstr "Vyberte všetky zaškrtávacie políčka"
+
+msgid "Select all entries"
+msgstr "Vybrať všetky položky"
+
+msgid "Select entry"
+msgstr "Vybrať položku"
+
+msgid "Select file to keep"
+msgstr "Vyberte súbor, ktorý chcete ponechať"
+
+msgid "Select files to keep"
+msgstr "Vyberte súbory, ktoré chcete ponechať"
+
+msgid "Select the row for {nodename}"
+msgstr "Vyberte riadok pre {názov uzla}"
+
+msgid "Size"
+msgstr "Veľkosť"
+
+msgid "Skip %n file"
+msgid_plural "Skip %n files"
+msgstr[0] "Preskočiť %n súbor"
+msgstr[1] "Preskočiť %n súbory"
+msgstr[2] "Preskočiť %n súborov"
+msgstr[3] "Preskočiť %n súbory"
+
+msgid "Submit name"
+msgstr "Zadať meno"
+
+msgid "Success: {message}"
+msgstr "Úspech: {message}"
+
+msgid "Undo"
+msgstr "Späť"
+
+msgid "Upload some content or sync with your devices!"
+msgstr "Nahrajte nejaký obsah alebo synchronizujte so svojimi zariadeniami!"
+
+msgid "Warning: {message}"
+msgstr "Upozornenie: {message}"
+
+msgid ""
+"When a new folder is selected, any conflicting files within it will also be "
+"overwritten."
+msgstr ""
+"Ak vyberiete nový priečinok, prepíšu sa aj všetky konfliktné súbory v ňom."
+
+msgid ""
+"When a new folder is selected, any files within it will also be overwritten."
+msgstr "Ak vyberiete nový priečinok, prepíšu sa aj všetky súbory v ňom."
+
+msgid ""
+"When a new folder is selected, the content is written into the existing "
+"folder and a recursive conflict resolution is performed."
+msgstr ""
+"Ak vyberiete nový priečinok, jeho obsah sa zapíše do existujúceho priečinka "
+"a vykoná sa rekurzívne riešenie konfliktov."
+
+msgid "You are currently identified as {nickname}."
+msgstr "Momentálne ste identifikovaný ako {nickname}."
+
+msgid "You are currently not identified."
+msgstr "Momentálne nie ste identifikovaný."
+
+msgid "You cannot leave the name empty."
+msgstr "Nemôžete nechať meno prázdne."
+
+msgid "You need to choose at least one conflict solution"
+msgstr "Musíte si vybrať aspoň jedno riešenie konfliktu."
+
+msgid "You need to select at least one version of each file to continue."
+msgstr ""
+"Musíte vybrať aspoň jednu verziu každého súboru, aby ste mohli pokračovať."
