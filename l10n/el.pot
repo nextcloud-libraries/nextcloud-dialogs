@@ -3,10 +3,11 @@
 # ac8a127b4e32514af68813db2f21936d_cf77e36, 2025
 # ELENI STERGATOU, 2025
 # Efstathios Iosifidis <eiosifidis@gmail.com>, 2026
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Efstathios Iosifidis <eiosifidis@gmail.com>, 2026\n"
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
 "Language-Team: Greek (https://app.transifex.com/nextcloud/teams/64236/el/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: el\n"
@@ -29,18 +30,11 @@ msgstr ""
 msgid "\"{segment}\" is a reserved name and not allowed."
 msgstr "\"{segment}\" είναι ένα δεσμευμένο όνομα και δεν επιτρέπεται."
 
-msgid "%n file conflict"
-msgid_plural "%n files conflict"
-msgstr[0] "%n σύγκρουση αρχείου"
-msgstr[1] "%n σύγκρουση αρχείων"
-
-msgid "%n file conflict in {dirname}"
-msgid_plural "%n file conflicts in {dirname}"
-msgstr[0] "%n σύγκρουση αρχείου στο {dirname}"
-msgstr[1] "%n σύγκρουση αρχείων στο {dirname}"
-
 msgid "All files"
 msgstr "Όλα τα αρχεία"
+
+msgid "An item with the same name already exists in {dirname}."
+msgstr "Υπάρχει ήδη ένα στοιχείο με το ίδιο όνομα στο {dirname}."
 
 msgid "Cancel"
 msgstr "Ακύρωση"
@@ -58,6 +52,9 @@ msgid "Choose %n file"
 msgid_plural "Choose %n files"
 msgstr[0] "Επιλέξτε %n αρχείο"
 msgstr[1] "Επιλέξτε %n αρχεία"
+
+msgid "Close"
+msgstr "Κλείσιμο"
 
 msgid "Confirm"
 msgstr "Επιβεβαίωση"
@@ -89,6 +86,19 @@ msgstr "Επιλογέας τρέχουσας προβολής"
 msgid "Enter your name"
 msgstr "Εισάγετε το όνομά σας"
 
+msgid "Error: {message}"
+msgstr "Σφάλμα: {message}"
+
+msgid "Existing files"
+msgstr "Υπάρχοντα αρχεία"
+
+msgid ""
+"Existing files and folders will be deleted if not selected. If both are "
+"chosen, they will be renamed."
+msgstr ""
+"Τα υπάρχοντα αρχεία και φάκελοι θα διαγραφούν αν δεν επιλεγούν. Αν επιλεγούν"
+" και τα δύο, θα μετονομαστούν."
+
 msgid "Existing version"
 msgstr "Υφιστάμενη έκδοση"
 
@@ -118,18 +128,23 @@ msgstr "Ταυτοποίηση επισκέπτη"
 msgid "Home"
 msgstr "Αρχική"
 
-msgid ""
-"If you select both versions, the incoming file will have a number added to "
-"its name."
-msgstr ""
-"Εάν επιλέξετε και τις δύο εκδόσεις, στο όνομα του εισερχόμενου αρχείου θα "
-"προστεθεί ένας αριθμός."
+msgid "Info: {message}"
+msgstr "Πληροφορία: {message}"
 
 msgid "Invalid folder name."
 msgstr "Μη έγκυρο όνομα φακέλου."
 
 msgid "Invalid name."
 msgstr "Μη έγκυρο όνομα."
+
+msgid ""
+"Items with the same name already exist in {dirname}, select which to keep."
+msgstr ""
+"Υπάρχουν ήδη στοιχεία με το ίδιο όνομα στο {dirname}. Επιλέξτε ποια θα "
+"διατηρηθούν."
+
+msgid "Keep both"
+msgstr "Διατήρηση και των δύο"
 
 msgid "Last modified date unknown"
 msgstr "Άγνωστη ημερομηνία τελευταίας τροποποίησης"
@@ -161,6 +176,9 @@ msgstr "Τα ονόματα δεν πρέπει να ξεκινούν με τε�
 msgid "New"
 msgstr "Νέο"
 
+msgid "New files"
+msgstr "Νέα αρχεία"
+
 msgid "New folder"
 msgstr "Νέος φάκελος"
 
@@ -185,20 +203,23 @@ msgstr "Παρακαλώ εισάγετε ένα όνομα με τουλάχι�
 msgid "Recent"
 msgstr "Πρόσφατα"
 
+msgid "Replace"
+msgstr "Αντικατάσταση"
+
 msgid "Select all checkboxes"
 msgstr "Επιλέξτε όλα τα πλαίσια ελέγχου"
 
 msgid "Select all entries"
 msgstr "Επιλογή όλων των καταχωρήσεων"
 
-msgid "Select all existing files"
-msgstr "Επιλογή όλων των υπάρχοντων αρχείων"
-
-msgid "Select all new files"
-msgstr "Επιλογή όλων των νέων αρχείων"
-
 msgid "Select entry"
 msgstr "Επιλογή εγγραφής"
+
+msgid "Select file to keep"
+msgstr "Επιλέξτε το αρχείο που θα διατηρηθεί"
+
+msgid "Select files to keep"
+msgstr "Επιλέξτε τα αρχεία που θα διατηρηθούν"
 
 msgid "Select the row for {nodename}"
 msgstr "Επιλέξτε τη γραμμή για το {nodename}"
@@ -211,11 +232,11 @@ msgid_plural "Skip %n files"
 msgstr[0] "Παράλειψη ενός αρχείου"
 msgstr[1] "Παράλειψη %n αρχείων"
 
-msgid "Skip this file"
-msgstr "Παράλειψη αυτού το αρχείου"
-
 msgid "Submit name"
 msgstr "Υποβολή ονόματος"
+
+msgid "Success: {message}"
+msgstr "Επιτυχία: {message}"
 
 msgid "Undo"
 msgstr "Αναίρεση"
@@ -223,29 +244,28 @@ msgstr "Αναίρεση"
 msgid "Upload some content or sync with your devices!"
 msgstr "Ανεβάστε κάποιο περιεχόμενο ή συγχρονίστε με τις συσκευές σας!"
 
-msgid ""
-"When an incoming folder is selected, any conflicting files within it will "
-"also be overwritten."
-msgstr ""
-"Όταν επιλέγεται ένας φάκελος εισερχομένων, όλα τα αρχεία που βρίσκονται σε "
-"σύγκρουση μέσα σε αυτόν θα αντικατασταθούν επίσης."
+msgid "Warning: {message}"
+msgstr "Προειδοποίηση: {message}"
 
 msgid ""
-"When an incoming folder is selected, any files within it will also be "
+"When a new folder is selected, any conflicting files within it will also be "
 "overwritten."
 msgstr ""
-"Όταν επιλεγεί ένας φάκελος εισερχομένων, θα αντικατασταθούν επίσης όλα τα "
-"αρχεία που περιέχει."
+"Όταν επιλέγεται ένας νέος φάκελος, θα αντικατασταθούν επίσης τυχόν αρχεία σε"
+" σύγκρουση μέσα σε αυτόν."
 
 msgid ""
-"When an incoming folder is selected, the content is written into the "
-"existing folder and a recursive conflict resolution is performed."
+"When a new folder is selected, any files within it will also be overwritten."
 msgstr ""
-"Όταν επιλέγεται ένας φάκελος εισερχομένων, το περιεχόμενο εγγράφεται στον "
-"υπάρχοντα φάκελο και εκτελείται μια αναδρομική επίλυση σύγκρουσης."
+"Όταν επιλέγεται ένας νέος φάκελος, θα αντικατασταθούν επίσης όλα τα αρχεία "
+"μέσα σε αυτόν."
 
-msgid "Which files do you want to keep?"
-msgstr "Ποια αρχεία θέλετε να διατηρήσετε;"
+msgid ""
+"When a new folder is selected, the content is written into the existing "
+"folder and a recursive conflict resolution is performed."
+msgstr ""
+"Όταν επιλέγεται ένας νέος φάκελος, το περιεχόμενο εγγράφεται στον υπάρχοντα "
+"φάκελο και εκτελείται αναδρομική επίλυση συγκρούσεων."
 
 msgid "You are currently identified as {nickname}."
 msgstr "Αυτή τη στιγμή έχετε αναγνωριστεί ως {nickname}."
