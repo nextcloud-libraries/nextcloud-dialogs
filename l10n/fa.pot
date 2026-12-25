@@ -1,32 +1,46 @@
-# 
 # Translators:
 # John Molakvoæ <skjnldsv@protonmail.com>, 2023
 # Amir Shekoohi, 2024
 # reza reza <forghan89@yahoo.com>, 2024
 # Omid Nateghi, 2025
+# Mohammad Hadi Amini, 2026
+# Nima Ghorbanzadeh, 2026
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Omid Nateghi, 2025\n"
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
 "Language-Team: Persian (https://app.transifex.com/nextcloud/teams/64236/fa/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: fa\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-msgid "\"{name}\" is an invalid folder name."
-msgstr "{name} نام پوشه معتبر نیست"
+msgid "\"{char}\" is not allowed inside a folder name."
+msgstr "\"{char}\" درون نام پوشه مجاز نیست."
 
-msgid "\"{name}\" is not an allowed folder name"
-msgstr "{name} نام پوشه مجاز نیست"
+msgid "\"{char}\" is not allowed inside a name."
+msgstr "\"{char}\" درون نام مجاز نیست."
 
-msgid "\"/\" is not allowed inside a folder name."
-msgstr "\"/\" نمی‌تواند در نام پوشه استفاده شود."
+msgid "\"{extension}\" is not an allowed name."
+msgstr "\"{extension}\" نام مجازی نیست."
+
+msgid "\"{segment}\" is a reserved name and not allowed for folder names."
+msgstr "\"{segment}\" یک نام رزرو شده است و برای نام پوشه مجاز نیست."
+
+msgid "\"{segment}\" is a reserved name and not allowed."
+msgstr "\"{segment}\" یک نام رزرو شده است و مجاز نیست."
 
 msgid "All files"
 msgstr "همه فایل‌ها"
 
+msgid "An item with the same name already exists in {dirname}."
+msgstr "آیتمی با همان نام در {dirname} وجود دارد."
+
 msgid "Cancel"
 msgstr "لغو"
+
+msgid "Cancel the entire operation"
+msgstr "لغو کل عملیات"
 
 msgid "Choose"
 msgstr "انتخاب"
@@ -39,50 +53,75 @@ msgid_plural "Choose %n files"
 msgstr[0] "انتخاب %n فایل"
 msgstr[1] "انتخاب %n فایل"
 
+msgid "Close"
+msgstr "بستن"
+
+msgid "Confirm"
+msgstr "تأیید"
+
+msgid "Continue"
+msgstr "ادامه"
+
 msgid "Copy"
-msgstr "رونوشت"
+msgstr "کپی"
 
 msgid "Copy to {target}"
-msgstr "رونوشت از {target}"
+msgstr "کپی به {target}"
 
 msgid "Could not create the new folder"
 msgstr "پوشه جدید ایجاد نشد"
 
 msgid "Could not load files settings"
-msgstr "تنظیمات فایل باز نشد"
+msgstr "تنظیمات فایل‌ها بارگیری نشد"
 
 msgid "Could not load files views"
-msgstr "نمای فایل‌ها بارگیری نشد"
+msgstr "نماهای فایل‌ها بارگیری نشد"
 
 msgid "Create directory"
-msgstr "ایجاد فهرست"
+msgstr "ایجاد پوشه"
 
 msgid "Current view selector"
-msgstr "انتخابگر نماگر فعلی"
+msgstr "انتخاب‌گر نمای فعلی"
 
 msgid "Enter your name"
 msgstr "نام خود را وارد کنید"
 
+msgid "Error: {message}"
+msgstr "خطا: {message}"
+
+msgid "Existing files"
+msgstr "فایل‌های موجود"
+
+msgid ""
+"Existing files and folders will be deleted if not selected. If both are "
+"chosen, they will be renamed."
+msgstr ""
+"در صورت عدم انتخاب، فایل‌ها و پوشه‌های موجود پاک خواهد شد. اگر هر دو انتخاب "
+"شوند، نام آن‌ها بازنویسی خواهد شد."
+
+msgid "Existing version"
+msgstr "نسخه موجود"
+
 msgid "Failed to set nickname."
-msgstr "تنظیم نام مستعار ناموفق بود."
+msgstr "تنظیم نام مستعار انجام نشد."
 
 msgid "Favorites"
-msgstr "علایق"
+msgstr "موارد محبوب"
 
 msgid "Files and folders you mark as favorite will show up here."
 msgstr ""
-"فایل‌ها و پوشه‌هایی که به‌عنوان مورد علاقه علامت‌گذاری می‌کنید در اینجا نشان"
-" داده می‌شوند."
+"فایل‌ها و پوشه‌هایی که به عنوان محبوب علامت‌گذاری می‌کنید اینجا نمایش داده "
+"می‌شوند."
 
 msgid "Files and folders you recently modified will show up here."
 msgstr ""
-"فایل‌ها و پوشه‌هایی که اخیراً تغییر داده‌اید در اینجا نمایش داده می‌شوند."
+"فایل‌ها و پوشه‌هایی که اخیراً تغییر داده‌اید اینجا نمایش داده می‌شوند."
 
 msgid "Filter file list"
-msgstr "فیلتر لیست فایل"
+msgstr "فیلتر کردن لیست فایل‌ها"
 
-msgid "Folder name cannot be empty."
-msgstr "نام پوشه نمی تواند خالی باشد."
+msgid "Folder names must not end with \"{extension}\"."
+msgstr "نام پوشه‌ها نباید با \"{extension}\" خاتمه یابد."
 
 msgid "Guest identification"
 msgstr "شناسایی مهمان"
@@ -90,8 +129,29 @@ msgstr "شناسایی مهمان"
 msgid "Home"
 msgstr "خانه"
 
+msgid "Info: {message}"
+msgstr "اطلاعات: {message}"
+
+msgid "Invalid folder name."
+msgstr "نام پوشه نامعتبر."
+
+msgid "Invalid name."
+msgstr "نام نامعتبر."
+
+msgid ""
+"Items with the same name already exist in {dirname}, select which to keep."
+msgstr ""
+"آیتم‌هایی با همان نام از قبل در {dirname} موجود است. انتخاب کنید کدامیک نگه "
+"داشته شود."
+
+msgid "Keep both"
+msgstr "هر دو را نگهدار"
+
+msgid "Last modified date unknown"
+msgstr "تاریخ آخرین تغییر نامشخص"
+
 msgid "Modified"
-msgstr "اصلاح شده"
+msgstr "تغییر یافته"
 
 msgid "Move"
 msgstr "انتقال"
@@ -102,8 +162,23 @@ msgstr "انتقال به {target}"
 msgid "Name"
 msgstr "نام"
 
+msgid "Names may be at most 64 characters long."
+msgstr "نام‌ها حداکثر می‌توانند ۶۴ کاراکتر باشند."
+
+msgid "Names must not be empty."
+msgstr "نام‌ها نباید خالی باشند."
+
+msgid "Names must not end with \"{extension}\"."
+msgstr "نام‌ها نباید با \"{extension}\" خاتمه یابند."
+
+msgid "Names must not start with a dot."
+msgstr "نام‌ها نباید با نقطه شروع شوند."
+
 msgid "New"
 msgstr "جدید"
+
+msgid "New files"
+msgstr "فایل‌های جدید"
 
 msgid "New folder"
 msgstr "پوشه جدید"
@@ -111,44 +186,97 @@ msgstr "پوشه جدید"
 msgid "New folder name"
 msgstr "نام پوشه جدید"
 
+msgid "New version"
+msgstr "نسخه جدید"
+
 msgid "No files in here"
-msgstr "فایلی اینجا نیست"
+msgstr "هیچ فایلی اینجا نیست"
 
 msgid "No files matching your filter were found."
 msgstr "هیچ فایلی مطابق با فیلتر شما یافت نشد."
 
 msgid "No matching files"
-msgstr "فایل منطبقی وجود ندارد"
+msgstr "هیچ فایل منطبقی یافت نشد"
 
 msgid "Please enter a name with at least 2 characters."
-msgstr "لطفاً نامی با حداقل ۲ کاراکتر وارد کنید."
+msgstr "لطفاً نامی با حداقل ۲ کاراکتر وارد کنید"
 
 msgid "Recent"
-msgstr "اخیر"
+msgstr "اخیراً"
+
+msgid "Replace"
+msgstr "جایگزینی"
+
+msgid "Select all checkboxes"
+msgstr "انتخاب همه چک‌باکس‌ها"
 
 msgid "Select all entries"
-msgstr "انتخاب همه ورودی ها"
+msgstr "انتخاب همه ورودی‌ها"
 
 msgid "Select entry"
 msgstr "انتخاب ورودی"
 
+msgid "Select file to keep"
+msgstr "فایل را برای نگهداری انتخاب کنید"
+
+msgid "Select files to keep"
+msgstr "فایل‌ها را برای نگهداری انتخاب کنید"
+
 msgid "Select the row for {nodename}"
-msgstr "انتخاب ردیف برای {nodename}"
+msgstr "انتخاب سطر برای {nodename}"
 
 msgid "Size"
 msgstr "اندازه"
 
+msgid "Skip %n file"
+msgid_plural "Skip %n files"
+msgstr[0] "رد شدن از %n فایل"
+msgstr[1] "رد شدن از %n فایل"
+
 msgid "Submit name"
-msgstr "ارسال نام"
+msgstr "ثبت نام"
+
+msgid "Success: {message}"
+msgstr "موفقیت: {message}"
 
 msgid "Undo"
 msgstr "بازگردانی"
 
 msgid "Upload some content or sync with your devices!"
-msgstr "مقداری محتوا آپلود کنید یا با دستگاه های خود همگام سازی کنید!"
+msgstr "محتوایی بارگذاری کنید یا با دستگاه‌هایتان همگام‌سازی کنید!"
+
+msgid "Warning: {message}"
+msgstr "هشدار: {message}"
+
+msgid ""
+"When a new folder is selected, any conflicting files within it will also be "
+"overwritten."
+msgstr ""
+"در صورت انتخاب پوشه جدید، فایل‌های متعارض درون آن نیز بازنویسی خواهند شد."
+
+msgid ""
+"When a new folder is selected, any files within it will also be overwritten."
+msgstr ""
+"در صورت انتخاب پوشه جدید، همه فایل‌های درون آن نیز بازنویسی خواهند شد."
+
+msgid ""
+"When a new folder is selected, the content is written into the existing "
+"folder and a recursive conflict resolution is performed."
+msgstr ""
+"در صورت انتخاب پوشه جدید، محتوا در پوشه موجود نوشته می‌شود و حل تعارض "
+"به‌صورت بازگشتی انجام می‌شود."
+
+msgid "You are currently identified as {nickname}."
+msgstr "شما در حال حاضر با نام {nickname} شناسایی شده‌اید"
 
 msgid "You are currently not identified."
-msgstr "شما در حال حاضر شناسایی نشده‌اید."
+msgstr "شما در حال حاضر شناسایی نشده‌اید"
 
 msgid "You cannot leave the name empty."
-msgstr "نمی‌توانید نام را خالی بگذارید."
+msgstr "نمی‌توانید نام را خالی بگذارید"
+
+msgid "You need to choose at least one conflict solution"
+msgstr "باید حداقل یک راه‌حل تعارض انتخاب کنید"
+
+msgid "You need to select at least one version of each file to continue."
+msgstr "برای ادامه باید حداقل یک نسخه از هر فایل انتخاب کنید"
