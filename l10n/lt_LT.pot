@@ -4,10 +4,11 @@
 # def34a7b3196f1d626b66cbc35f8afba_4757593, 2025
 # Moo, 2026
 # Modestas Girdzevicius <modestas.girdzevicius@gmail.com>, 2026
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Modestas Girdzevicius <modestas.girdzevicius@gmail.com>, 2026\n"
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
 "Language-Team: Lithuanian (Lithuania) (https://app.transifex.com/nextcloud/teams/64236/lt_LT/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: lt_LT\n"
@@ -30,22 +31,11 @@ msgstr ""
 msgid "\"{segment}\" is a reserved name and not allowed."
 msgstr "„{segment}“ yra rezervuotas vardas, todėl jo naudoti negalima."
 
-msgid "%n file conflict"
-msgid_plural "%n files conflict"
-msgstr[0] "%n  failo konfliktas"
-msgstr[1] "%n  failų konfliktas"
-msgstr[2] "%n  failų konfliktas"
-msgstr[3] "%n  failų konfliktas"
-
-msgid "%n file conflict in {dirname}"
-msgid_plural "%n file conflicts in {dirname}"
-msgstr[0] "%n  failo konfliktas {dirname}"
-msgstr[1] "%n  failų konfliktas {dirname}"
-msgstr[2] "%n  failų konfliktas {dirname}"
-msgstr[3] "%n  failų konfliktas {dirname}"
-
 msgid "All files"
 msgstr "Visi failai"
+
+msgid "An item with the same name already exists in {dirname}."
+msgstr "Elementas tokiu pačiu pavadinimu jau yra aplanke {dirname}."
 
 msgid "Cancel"
 msgstr "Atsisakyti"
@@ -65,6 +55,9 @@ msgstr[0] "Pasirinkti %n failą"
 msgstr[1] "Pasirinkti %n failus"
 msgstr[2] "Pasirinkti %n failų"
 msgstr[3] "Pasirinkti %n failą"
+
+msgid "Close"
+msgstr "Užverti"
 
 msgid "Confirm"
 msgstr "Patvirtinti"
@@ -96,6 +89,19 @@ msgstr "Dabartinis peržiūros pasirinkimas"
 msgid "Enter your name"
 msgstr "Įrašykite savo vardą"
 
+msgid "Error: {message}"
+msgstr "Klaida: {message}"
+
+msgid "Existing files"
+msgstr "Esami failai"
+
+msgid ""
+"Existing files and folders will be deleted if not selected. If both are "
+"chosen, they will be renamed."
+msgstr ""
+"Nepasirinkti esami failai ir aplankai bus ištrinti. Jei pasirinksite abu, "
+"jie bus pervadinti."
+
 msgid "Existing version"
 msgstr "Esama versija"
 
@@ -124,18 +130,23 @@ msgstr "Svečio identifikacija"
 msgid "Home"
 msgstr "Pradžia"
 
-msgid ""
-"If you select both versions, the incoming file will have a number added to "
-"its name."
-msgstr ""
-"Jei pasirinksite abi versijas, prie gaunamo failo pavadinimo bus pridėtas "
-"numeris."
+msgid "Info: {message}"
+msgstr "Informacija: {message}"
 
 msgid "Invalid folder name."
 msgstr "Netinkamas aplanko pavadinimas."
 
 msgid "Invalid name."
 msgstr "Netinkamas pavadinimas."
+
+msgid ""
+"Items with the same name already exist in {dirname}, select which to keep."
+msgstr ""
+"Elementai tokiais pačiais pavadinimais jau yra aplanke {dirname}, "
+"pasirinkite, kuriuos palikti."
+
+msgid "Keep both"
+msgstr "Palikti abu"
 
 msgid "Last modified date unknown"
 msgstr "Paskutinio atnaujinimo data nežinoma"
@@ -167,6 +178,9 @@ msgstr "Vardai negali prasidėti tašku."
 msgid "New"
 msgstr "Naujas"
 
+msgid "New files"
+msgstr "Nauji failai"
+
 msgid "New folder"
 msgstr "Naujas aplankas"
 
@@ -191,20 +205,23 @@ msgstr "Įrašykite vardą iš mažiausiai dviejų ženklų."
 msgid "Recent"
 msgstr "Nauji"
 
+msgid "Replace"
+msgstr "Pakeisti"
+
 msgid "Select all checkboxes"
 msgstr "Pažymėti visus langelius"
 
 msgid "Select all entries"
 msgstr "Žymėti visus įrašus"
 
-msgid "Select all existing files"
-msgstr "Pažymėti visus esamus failus"
-
-msgid "Select all new files"
-msgstr "Pažymėti visus naujus failus"
-
 msgid "Select entry"
 msgstr "Žymėti įrašą"
+
+msgid "Select file to keep"
+msgstr "Pasirinkite failą, kurį palikti"
+
+msgid "Select files to keep"
+msgstr "Pasirinkite failus, kuriuos palikti"
 
 msgid "Select the row for {nodename}"
 msgstr "Pasirinkite eilutę {nodename}"
@@ -219,11 +236,11 @@ msgstr[1] "Praleisti %n failus"
 msgstr[2] "Praleisti %n failų"
 msgstr[3] "Praleisti %n failą"
 
-msgid "Skip this file"
-msgstr "Praleisti šį failą"
-
 msgid "Submit name"
 msgstr "Pateikti pavadinimą"
+
+msgid "Success: {message}"
+msgstr "Pavyko: {message}"
 
 msgid "Undo"
 msgstr "Atšaukti"
@@ -231,29 +248,26 @@ msgstr "Atšaukti"
 msgid "Upload some content or sync with your devices!"
 msgstr "Įkelkite turinio arba sinchronizuokite su savo įrenginiais!"
 
-msgid ""
-"When an incoming folder is selected, any conflicting files within it will "
-"also be overwritten."
-msgstr ""
-"Pasirinkus įeinančių failų aplanką, jame esantys failai, su kuriais kyla "
-"konfliktas, taip pat bus perrašyti."
+msgid "Warning: {message}"
+msgstr "Įspėjimas: {message}"
 
 msgid ""
-"When an incoming folder is selected, any files within it will also be "
+"When a new folder is selected, any conflicting files within it will also be "
 "overwritten."
 msgstr ""
-"Pasirinkus gaunamų laiškų aplanką, visi jame esantys failai taip pat bus "
-"perrašyti."
+"Pasirinkus naują aplanką, bus perrašyti ir visi jame esantys "
+"konfliktuojantys failai."
 
 msgid ""
-"When an incoming folder is selected, the content is written into the "
-"existing folder and a recursive conflict resolution is performed."
-msgstr ""
-"Pasirinkus įeinančių failų aplanką, jo turinys įrašomas į esamą aplanką ir "
-"atliekamas rekursyvus konfliktų sprendimas."
+"When a new folder is selected, any files within it will also be overwritten."
+msgstr "Pasirinkus naują aplanką, bus perrašyti ir visi jame esantys failai."
 
-msgid "Which files do you want to keep?"
-msgstr "Kokius failus norite išsaugoti?"
+msgid ""
+"When a new folder is selected, the content is written into the existing "
+"folder and a recursive conflict resolution is performed."
+msgstr ""
+"Pasirinkus naują aplanką, turinys įrašomas į esamą aplanką ir atliekamas "
+"rekursyvus konfliktų sprendimas."
 
 msgid "You are currently identified as {nickname}."
 msgstr "Šiuo metu esate identifikuotas kaip {nickname}."
