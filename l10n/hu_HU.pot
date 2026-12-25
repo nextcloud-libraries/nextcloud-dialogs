@@ -90,7 +90,7 @@ msgid "Error: {message}"
 msgstr "{message} hiba."
 
 msgid "Existing files"
-msgstr "Meglévő fileok."
+msgstr "Meglévő fájlok"
 
 msgid ""
 "Existing files and folders will be deleted if not selected. If both are "
@@ -175,7 +175,7 @@ msgid "New"
 msgstr "Új"
 
 msgid "New files"
-msgstr "Új file"
+msgstr "Új fájlok"
 
 msgid "New folder"
 msgstr "Új mappa"
