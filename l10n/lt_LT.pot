@@ -109,7 +109,7 @@ msgid "Failed to set nickname."
 msgstr "Nepavyko nustatyti slapyvardžio"
 
 msgid "Favorites"
-msgstr "Populiariausi"
+msgstr "Mėgstami"
 
 msgid "Files and folders you mark as favorite will show up here."
 msgstr ""
@@ -161,7 +161,7 @@ msgid "Move to {target}"
 msgstr "Perkelti į {target}"
 
 msgid "Name"
-msgstr "Vardas"
+msgstr "Pavadinimas"
 
 msgid "Names may be at most 64 characters long."
 msgstr "Vardų ilgis negali viršyti 64 simbolių."
@@ -203,7 +203,7 @@ msgid "Please enter a name with at least 2 characters."
 msgstr "Įrašykite vardą iš mažiausiai dviejų ženklų."
 
 msgid "Recent"
-msgstr "Nauji"
+msgstr "Paskiausiai naudoti"
 
 msgid "Replace"
 msgstr "Pakeisti"
