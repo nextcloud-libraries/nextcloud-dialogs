@@ -3,10 +3,11 @@
 # Ettore Atalan <atalanttore@googlemail.com>, 2024
 # Martin Wilichowski, 2025
 # Mario Siegmann <mario_siegmann@web.de>, 2026
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Mario Siegmann <mario_siegmann@web.de>, 2026\n"
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
 "Language-Team: German (https://app.transifex.com/nextcloud/teams/64236/de/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: de\n"
@@ -243,7 +244,7 @@ msgid "Upload some content or sync with your devices!"
 msgstr "Lade Inhalte hoch oder synchronisiere diese mit deinen Geräten!"
 
 msgid "Warning: {message}"
-msgstr "Warnung: {message}"
+msgstr "Achtung: {message}"
 
 msgid ""
 "When a new folder is selected, any conflicting files within it will also be "
