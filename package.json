@@ -90,7 +90,7 @@
     "typedoc-plugin-missing-exports": "^4.1.4",
     "typescript": "^6.0.3",
     "typescript-plugin-css-modules": "^5.3.1",
-    "vite": "^8.4.2",
+    "vite": "^8.4.5",
     "vitest": "^5.0.0",
     "vue-material-design-icons": "^5.4.0",
     "vue-tsc": "^3.4.4",
