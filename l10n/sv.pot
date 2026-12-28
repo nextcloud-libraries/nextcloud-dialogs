@@ -100,7 +100,7 @@ msgid "Existing version"
 msgstr "Befintlig version"
 
 msgid "Failed to set nickname."
-msgstr "Det gick inte att ange visningsnamnet."
+msgstr "Det gick inte att ange smeknamnet."
 
 msgid "Favorites"
 msgstr "Favoriter"
@@ -267,7 +267,7 @@ msgid "You cannot leave the name empty."
 msgstr "Namnet får inte lämnas tomt."
 
 msgid "You need to choose at least one conflict solution"
-msgstr "Du måste välja minst en åtgärd för att lösa konflikten"
+msgstr "Du måste välja minst en lösning på namnkonflikten"
 
 msgid "You need to select at least one version of each file to continue."
 msgstr "Du måste välja minst en version av varje fil för att kunna fortsätta."
