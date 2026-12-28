@@ -25,7 +25,7 @@ msgid "\"{segment}\" is a reserved name and not allowed for folder names."
 msgstr "\"{segment}\" är ett reserverat namn och får inte användas som mappnamn."
 
 msgid "\"{segment}\" is a reserved name and not allowed."
-msgstr "\"{segment}\" är ett reserverat namn och får inte användas."
+msgstr "”{segment}” är ett reserverat namn och får inte användas."
 
 msgid "All files"
 msgstr "Alla filer"
@@ -100,7 +100,7 @@ msgid "Existing version"
 msgstr "Befintlig version"
 
 msgid "Failed to set nickname."
-msgstr "Det gick inte att ange smeknamnet."
+msgstr "Det gick inte att ange visningsnamnet."
 
 msgid "Favorites"
 msgstr "Favoriter"
@@ -267,7 +267,7 @@ msgid "You cannot leave the name empty."
 msgstr "Namnet får inte lämnas tomt."
 
 msgid "You need to choose at least one conflict solution"
-msgstr "Du måste välja minst en lösning på konflikten"
+msgstr "Du måste välja minst en åtgärd för att lösa konflikten"
 
 msgid "You need to select at least one version of each file to continue."
 msgstr "Du måste välja minst en version av varje fil för att kunna fortsätta."
