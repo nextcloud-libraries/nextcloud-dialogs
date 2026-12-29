@@ -189,7 +189,7 @@ msgid "No files matching your filter were found."
 msgstr "Inga filer som matchar ditt filter hittades."
 
 msgid "No matching files"
-msgstr "Inga matchande filer"
+msgstr "Inga filer matchar sökningen"
 
 msgid "Please enter a name with at least 2 characters."
 msgstr "Ange ett namn med minst 2 tecken."
@@ -227,10 +227,10 @@ msgstr[0] "Hoppa över %n fil"
 msgstr[1] "Hoppa över %n filer"
 
 msgid "Submit name"
-msgstr "Skicka in namn"
+msgstr "Skicka namn"
 
 msgid "Success: {message}"
-msgstr "Klart: {message}"
+msgstr "Lyckades: {message}"
 
 msgid "Undo"
 msgstr "Ångra"
