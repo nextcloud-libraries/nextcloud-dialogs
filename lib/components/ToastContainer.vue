@@ -148,10 +148,10 @@ function getContainerEl(): HTMLElement | null {
 onMounted(() => {
 	// Seed the initial state from the DOM in case the navigation-toggled event
 	// was already fired before this component was mounted.
-	// NcAppNavigation adds `app-navigation--closed` when the sidebar is closed.
+	// NcAppNavigation adds `app-navigation--closed` when the sidebar is closed (`app-navigation--close` in @nextcloud/vue 8).
 	const navEl = document.querySelector('.app-navigation')
 	if (navEl) {
-		navOpen.value = !navEl.classList.contains('app-navigation--closed')
+		navOpen.value = !navEl.matches('.app-navigation--closed, .app-navigation--close')
 	}
 
 	subscribe('navigation-toggled', handleNavigationToggle)
@@ -189,7 +189,10 @@ defineExpose({ announce, getContainerEl })
 }
 
 // When the app navigation is visible, shift to the inline end to avoid overlap
-.toastContainer_navOpen {
-	inset-inline-start: calc(var(--navigation-width) + var(--body-container-margin));
+// On mobile the navigation overlays the content, so there is no need to shift
+@media only screen and (width >= 1024px) {
+	.toastContainer_navOpen {
+		inset-inline-start: calc(var(--navigation-width) + var(--body-container-margin));
+	}
 }
 </style>

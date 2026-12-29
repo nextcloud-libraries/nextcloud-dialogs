@@ -455,6 +455,20 @@ describe('selector option', () => {
 // ---------------------------------------------------------------------------
 
 describe('navigation-aware positioning', () => {
+	test.each([
+		['app-navigation', true],
+		['app-navigation app-navigation--closed', false],
+		// @nextcloud/vue 8
+		['app-navigation app-navigation--close', false],
+	])('initial position respects a navigation with the classes "%s"', async (classes, navOpen) => {
+		document.body.innerHTML = `<div class="${classes}"></div>`
+		showInfo('Hello')
+		await nextTick()
+
+		const container = document.querySelector('[class*="toastContainer"]')!
+		expect(container.classList.contains('toastContainer_navOpen')).toBe(navOpen)
+	})
+
 	test('toast container gets the nav-open modifier while the app navigation is open', async () => {
 		showInfo('Positioned')
 		const container = document.querySelector('[role="status"]')?.parentElement?.parentElement as HTMLElement
