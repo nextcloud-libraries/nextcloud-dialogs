@@ -156,7 +156,7 @@ msgid "Name"
 msgstr "Namn"
 
 msgid "Names may be at most 64 characters long."
-msgstr "Namn får vara högst 64 tecken långa."
+msgstr "Namn får innehålla högst 64 tecken."
 
 msgid "Names must not be empty."
 msgstr "Namn får inte vara tomma."
@@ -189,7 +189,7 @@ msgid "No files matching your filter were found."
 msgstr "Inga filer som matchar ditt filter hittades."
 
 msgid "No matching files"
-msgstr "Inga filer som matchar sökningen"
+msgstr "Inga matchande filer"
 
 msgid "Please enter a name with at least 2 characters."
 msgstr "Ange ett namn med minst 2 tecken."
@@ -227,7 +227,7 @@ msgstr[0] "Hoppa över %n fil"
 msgstr[1] "Hoppa över %n filer"
 
 msgid "Submit name"
-msgstr "Skicka namnet"
+msgstr "Skicka in namn"
 
 msgid "Success: {message}"
 msgstr "Klart: {message}"
